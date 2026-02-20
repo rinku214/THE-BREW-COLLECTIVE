@@ -1,0 +1,17 @@
+@use "variables" as *;
+@use "mixin" as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-base;
+  color: $color-main;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.inner {
+  @include inner;
+}

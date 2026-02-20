@@ -80,3 +80,28 @@ textarea {
 	vertical-align: top;
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	color: #c8a882;
+	font-family: "Inter", sans-serif;
+	font-size: 16px;
+	font-weight: 500;
+}
+
+.inner {
+	margin-inline: auto;
+	max-width: 1280px;
+	padding-inline: 90px;
+}
+
+@media (max-width: 768px) {
+
+.inner {
+	padding-inline: 16px;
+}
+
+}
+

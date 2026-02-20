@@ -1,0 +1,34 @@
+$color-brown: #3d2817; // ブラウン背景色
+$color-dark-brown: #2a1d1c; // ダークブラウン背景色
+
+$color-main: #c8a882; // メインカラー（ベージュブラウン）
+$color-sub: #e8d5c4; // サブカラー（薄ベージュ）
+$color-text: #1a0f0a; // テキスト（濃いブラウン）
+$color-bg: #d4c4b0; // 背景カラー
+$color-brown: #4a3728; // 濃いブラウン（見出しやアクセント補助）
+$color-accent: #d4af37; // アクセント（金系）
+$color-cream: #f5f5dc; // セクション背景（クリーム）
+$color-white: #ffffff; // 白
+
+$main-gradation-color: linear-gradient(
+  #e8d5c4,
+  #faf7f2
+); //　メイングラデーション
+$sub-gradation-color: linear-gradient(
+  #2c1810,
+  #4a3728 100%
+); // サブグラデーション
+$accent-gradation-color: linear-gradient(
+  #c8a882,
+  #d4c4b0 50%,
+  #c8a882 100%
+); // アクセントグラデーション
+
+$font-family-base: "Inter", sans-serif; // ベースフォント
+$font-family-heading: "Playfair Display", serif; // サブフォント
+
+$breakpoints: (
+  sp: 768px, //　spのブレイクポイント
+  tb: 1024px, //　tbのブレイクポイント
+  pc: 1280px, //　pcのブレイクポイント
+);

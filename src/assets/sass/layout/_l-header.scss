@@ -1,0 +1,22 @@
+@use "../foundation/" as *;
+
+.l-header {
+  &__inner {
+  }
+
+  &__logo {
+  }
+
+  &__nav {
+    &-list {
+    }
+
+    &-item {
+      &--cat {
+      }
+    }
+  }
+
+  &__cart {
+  }
+}
