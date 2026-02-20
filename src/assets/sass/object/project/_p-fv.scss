@@ -1,0 +1,110 @@
+@use "../../foundation/" as *;
+
+.p-fv {
+  overflow: hidden;
+  background-image: url("#{$img-path}/coffee-beans.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+
+  @include mq("sp") {
+    background-image: url("#{$img-path}/coffee-beans-sp.png");
+  }
+
+  &__inner {
+    text-align: center;
+    padding-top: 160px;
+    padding-bottom: 37px;
+
+    @include mq("sp") {
+      padding-top: 216px;
+      padding-bottom: 20px;
+    }
+  }
+
+  &__texts {
+  }
+
+  &__title {
+    font-family: $font-family-sub;
+    color: $color-accent-sub;
+    font-size: 120px;
+    line-height: 132px;
+    letter-spacing: 6px;
+
+    @include mq("sp") {
+      font-size: 40px;
+      line-height: 44px;
+    }
+
+    @include mq("tb") {
+      font-size: 90px;
+      line-height: 90px;
+    }
+
+    &--sub {
+      margin-top: 24px;
+      margin-bottom: 80px;
+      color: $color-bg;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 28px;
+      letter-spacing: 3px;
+      position: relative;
+
+      @include mq("sp") {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        width: 95.996px;
+        height: 0.999px;
+        background: $color-sub;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -32px;
+      }
+    }
+  }
+
+  &__text {
+    color: $color-bg;
+    font-weight: 400;
+    line-height: 26px;
+
+    @include mq("sp") {
+      font-size: 12px;
+      line-height: 19.5px;
+    }
+  }
+
+  &__scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    margin-top: 100px;
+
+    @include mq("sp") {
+      margin-top: 60px;
+    }
+
+    @include mq("tb") {
+      margin-top: 75px;
+    }
+
+    &--text {
+      color: $color-sub;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 2.8px;
+    }
+
+    &--icon {
+    }
+  }
+}
