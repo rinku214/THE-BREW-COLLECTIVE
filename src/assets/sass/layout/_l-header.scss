@@ -50,6 +50,7 @@
 
   &__nav {
     display: flex;
+    gap: 57px;
 
     @include mq("sp") {
       display: none;
@@ -66,7 +67,6 @@
       font-weight: 400;
       line-height: 24px;
       letter-spacing: 0.4px;
-      margin-right: 163px;
       align-items: center;
     }
 

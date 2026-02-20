@@ -126,6 +126,7 @@ body {
 
 .l-header__nav {
 	display: flex;
+	gap: 57px;
 }
 
 .l-header__nav-list {
@@ -136,7 +137,6 @@ body {
 	gap: 48px;
 	letter-spacing: 0.4px;
 	line-height: 24px;
-	margin-right: 163px;
 }
 
 .l-header__cart {
