@@ -75,6 +75,10 @@
     font-weight: 400;
     line-height: 26px;
 
+    @media (max-width: 374px) {
+      font-size: 10.6px;
+    }
+
     @include mq("sp") {
       font-size: 12px;
       line-height: 19.5px;

@@ -6,7 +6,7 @@ $color-sub: #c8a882; // サブカラー（ベージュブラウン）
 $color-accent-sub: #e8d5c4; // サブアクセントカラー（薄ベージュ）
 $color-text: #1a0f0a; // テキスト（濃いブラウン）
 $color-bg: #d4c4b0; // 背景カラー
-$color-brown: #4a3728; // 濃いブラウン（見出しやアクセント補助）
+$color-brown-sub: #4a3728; // 濃いブラウン（見出しやアクセント補助）
 $color-accent: #d4af37; // アクセント（金系）
 $color-cream: #f5f5dc; // セクション背景（クリーム）
 $color-white: #ffffff; // 白
@@ -30,8 +30,8 @@ $font-family-sub: "Playfair Display", serif; // サブフォント
 
 $breakpoints: (
   sp: 768px,
-  //　spのブレイクポイント
+  // spのブレイクポイント
   tb: 1024px,
-  //　tbのブレイクポイント
-  pc: 1280px, //　pcのブレイクポイント
+  // tbのブレイクポイント
+  pc: 1280px, // pcのブレイクポイント
 );

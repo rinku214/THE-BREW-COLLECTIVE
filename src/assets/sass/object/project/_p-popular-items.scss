@@ -1,0 +1,153 @@
+@use "../../foundation/" as *;
+
+.p-popular-items {
+  background: $color-main;
+
+  &__inner {
+    padding-top: 128px;
+    padding-bottom: 128px;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+  }
+  &__title {
+    &-sub {
+      color: $color-bg;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 28px;
+      margin-top: 50px;
+      text-align: center;
+    }
+  }
+
+  &__cards {
+    margin-top: 80px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(327px, 1fr));
+    gap: 32px;
+
+    @media (max-width: 374px) {
+      grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+    }
+
+    @include mq("sp") {
+      grid-template-columns: repeat(auto-fit, minmax(343px, 1fr));
+    }
+
+    @include mq("tb") {
+      grid-template-columns: repeat(auto-fit, minmax(379px, 1fr));
+    }
+  }
+
+  &__card {
+    max-width: 379px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+
+    &-img {
+      display: flex;
+
+      img {
+        flex-shrink: 0;
+        align-self: stretch;
+        border-radius: 16px 16px 0 0;
+        width: 100%;
+      }
+    }
+
+    &-textbox {
+      background: $color-brown;
+      padding: 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-radius: 0 0 16px 16px;
+    }
+
+    &-title {
+      color: $color-accent-sub;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 32px;
+      font-family: $font-family-sub;
+      white-space: nowrap;
+
+      @include mq("sp") {
+        font-size: 20px;
+        line-height: 28px;
+      }
+
+      &-sub {
+        color: $color-bg;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22.75px;
+        white-space: nowrap;
+
+        @include mq("sp") {
+          font-size: 14px;
+          line-height: 19.5px;
+        }
+      }
+    }
+
+    &-bottoms {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    &-money {
+      color: $color-sub;
+      font-family: $font-family-sub;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 32px;
+
+      @include mq("sp") {
+        font-size: 20px;
+        line-height: 28px;
+      }
+    }
+
+    &-btn {
+      color: $color-text;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      background: $color-sub;
+      padding: 8px 20px;
+      border-radius: 17722700px;
+      box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+      @include mq("sp") {
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
+  }
+
+  &__all-button {
+    border-radius: 17722700px;
+    background: $color-sub;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    padding: 15px 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: $color-text;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.4px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
