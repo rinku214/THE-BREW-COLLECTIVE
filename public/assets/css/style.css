@@ -85,7 +85,7 @@ html {
 }
 
 body {
-	color: #c8a882;
+	color: #2c1810;
 	font-family: "Inter", sans-serif;
 	font-size: 16px;
 	font-weight: 500;
@@ -97,10 +97,274 @@ body {
 	padding-inline: 90px;
 }
 
+.br-sp {
+	display: none;
+}
+
+.l-header {
+	background: #1a0f0a;
+	box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+	position: fixed;
+	width: 100%;
+	z-index: 50;
+}
+
+.l-header__inner {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	padding: 24px 32px;
+}
+
+.l-header__logo {
+	color: #c8a882;
+	font-family: "Playfair Display", serif;
+	font-size: 24px;
+	letter-spacing: 3.6px;
+	line-height: 32px;
+}
+
+.l-header__nav {
+	display: flex;
+}
+
+.l-header__nav-list {
+	align-items: center;
+	color: #e8d5c4;
+	display: flex;
+	font-weight: 400;
+	gap: 48px;
+	letter-spacing: 0.4px;
+	line-height: 24px;
+	margin-right: 163px;
+}
+
+.l-header__cart {
+	align-items: center;
+	background: #c8a882;
+	border-radius: 17722700px;
+	display: flex;
+	font-weight: 600;
+	gap: 8px;
+	justify-content: center;
+	letter-spacing: 0.4px;
+	line-height: 24px;
+	padding: 11px 32px;
+}
+
+.l-header__lines {
+	display: none;
+}
+
+.l-header__lines.is-checked {
+	z-index: 100;
+}
+
+.l-header__lines.is-checked .l-header__line:nth-child(1) {
+	display: block;
+	top: 6px;
+	transform: rotate(45deg);
+}
+
+.l-header__lines.is-checked .l-header__line:nth-child(2) {
+	display: none;
+}
+
+.l-header__lines.is-checked .l-header__line:nth-child(3) {
+	top: -6px;
+	transform: rotate(-45deg);
+}
+
+.l-header__line {
+	background: #c8a882;
+	border-radius: 8px;
+	display: block;
+	height: 2.333px;
+	width: 20.995px;
+}
+
+.l-header__line:nth-child(2) {
+	margin-top: 4.67px;
+}
+
+.l-header__line:nth-child(3) {
+	margin-top: 4.67px;
+}
+
+.l-header__nav-drawer {
+	background: #2c1810;
+	box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0);
+	height: 100vh;
+	position: fixed;
+	right: 0;
+	top: 0;
+	transform: translateX(100%);
+	transition: all 0.3s ease;
+	width: 74.66%;
+	z-index: 100;
+}
+
+.l-header__nav-drawer.is-checked {
+	box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.5);
+	transform: translateX(0%);
+}
+
+.l-header__nav-drawer--head {
+	align-items: center;
+	border-bottom: 0.528px solid rgba(200, 168, 130, 0.2);
+	display: flex;
+	justify-content: space-between;
+	padding: 24px;
+}
+
+.l-header__nav-drawer--title {
+	color: #c8a882;
+	font-family: "Playfair Display", serif;
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 28px;
+}
+
+.l-header__nav-drawer--list {
+	color: #e8d5c4;
+	display: flex;
+	flex-direction: column;
+	font-weight: 400;
+	gap: 32px;
+	line-height: 24px;
+	padding: 24px 16px;
+}
+
+.l-header__nav-drawer--list .l-header__nav-item {
+	padding: 11px 15px;
+}
+
+.l-header__close-btn {
+	background: none;
+	border: none;
+	cursor: pointer;
+	height: 23.999px;
+	position: relative;
+	width: 23.999px;
+}
+
+.l-header__close-btn span {
+	background-color: #c8a882;
+	display: block;
+	height: 2px;
+	left: 0;
+	position: absolute;
+	top: 50%;
+	width: 100%;
+}
+
+.l-header__close-btn span:nth-child(1) {
+	transform: translateY(-50%) rotate(45deg);
+}
+
+.l-header__close-btn span:nth-child(2) {
+	transform: translateY(-50%) rotate(-45deg);
+}
+
+.l-header__nav-item--cta--sp {
+	background: #c8a882;
+	border-radius: 14px;
+	color: #1a0f0a;
+	font-weight: 600;
+	line-height: 24px;
+	padding: 11px 12px;
+}
+
+.l-header__cart--sp {
+	border-top: 0.528px solid rgba(200, 168, 130, 0.2);
+	bottom: 0;
+	display: block;
+	padding: 24px 0;
+	position: fixed;
+}
+
+.l-header__cart--sp-div {
+	align-items: center;
+	background: #c8a882;
+	border-radius: 17722700px;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	color: #1a0f0a;
+	display: flex;
+	font-weight: 600;
+	gap: 8px;
+	justify-content: center;
+	letter-spacing: 0.4px;
+	line-height: 24px;
+	margin-inline: 24px;
+	padding: 15px 61px;
+}
+
+@media (max-width: 1024px) {
+
+.br-pc {
+	display: none;
+}
+
+.l-header__inner {
+	padding: 16px;
+}
+
+.l-header__logo {
+	font-size: 18px;
+	letter-spacing: 2.7px;
+	line-height: 28px;
+}
+
+.l-header__nav {
+	display: none;
+}
+
+.l-header__lines {
+	display: block;
+}
+
+}
+
 @media (max-width: 768px) {
 
 .inner {
 	padding-inline: 16px;
+}
+
+.br-pc {
+	display: none;
+}
+
+.br-sp {
+	display: block;
+}
+
+.l-header__inner {
+	padding: 16px;
+}
+
+.l-header__logo {
+	font-size: 18px;
+	letter-spacing: 2.7px;
+	line-height: 28px;
+}
+
+.l-header__nav {
+	display: none;
+}
+
+.l-header__lines {
+	display: block;
+}
+
+}
+
+@media (max-width: 374px) {
+
+.l-header__logo {
+	font-size: 15px;
+	letter-spacing: 1.5px;
+	line-height: 25px;
 }
 
 }

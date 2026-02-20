@@ -1,14 +1,73 @@
 @use "../foundation/" as *;
 
 .l-header {
+  background: $color-text;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+  position: fixed;
+  z-index: 50;
+  width: 100%;
+
   &__inner {
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @include mq("sp") {
+      padding: 16px;
+    }
+
+    @include mq("tb") {
+      padding: 16px;
+    }
   }
 
   &__logo {
+    color: $color-sub;
+    font-family: $font-family-sub;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 3.6px;
+
+    @media (max-width: 374px) {
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      line-height: 25px;
+    }
+
+    @include mq("sp") {
+      font-size: 18px;
+      line-height: 28px;
+      letter-spacing: 2.7px;
+    }
+
+    @include mq("tb") {
+      font-size: 18px;
+      line-height: 28px;
+      letter-spacing: 2.7px;
+    }
   }
 
   &__nav {
+    display: flex;
+
+    @include mq("sp") {
+      display: none;
+    }
+
+    @include mq("tb") {
+      display: none;
+    }
+
     &-list {
+      display: flex;
+      gap: 48px;
+      color: $color-accent-sub;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: 0.4px;
+      margin-right: 163px;
+      align-items: center;
     }
 
     &-item {
@@ -18,5 +77,173 @@
   }
 
   &__cart {
+    display: flex;
+    gap: 8px;
+    background: $color-sub;
+    border-radius: 17722700px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 32px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.4px;
+  }
+}
+
+.l-header__lines {
+  display: none;
+
+  @include mq("sp") {
+    display: block;
+  }
+
+  @include mq("tb") {
+    display: block;
+  }
+}
+
+.l-header__lines.is-checked {
+  z-index: 100;
+
+  .l-header__line {
+    &:nth-child(1) {
+      transform: rotate(45deg);
+      top: 6px;
+      display: block;
+    }
+
+    &:nth-child(2) {
+      display: none;
+    }
+
+    &:nth-child(3) {
+      transform: rotate(-45deg);
+      top: -6px;
+    }
+  }
+}
+
+.l-header__line {
+  width: 20.995px;
+  height: 2.333px;
+  background: $color-sub;
+  display: block;
+  border-radius: 8px;
+
+  &:nth-child(2) {
+    margin-top: 4.67px;
+  }
+
+  &:nth-child(3) {
+    margin-top: 4.67px;
+  }
+}
+
+.l-header__nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 74.66%;
+  height: 100vh;
+  background: $color-main;
+  z-index: 100;
+  transform: translateX(100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0);
+
+  &.is-checked {
+    transform: translateX(0%);
+    box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  &--head {
+    padding: 24px;
+    border-bottom: 0.528px solid rgba(200, 168, 130, 0.2);
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &--title {
+    font-family: $font-family-sub;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    color: $color-sub;
+  }
+
+  &--list {
+    padding: 24px 16px;
+    color: $color-accent-sub;
+    font-weight: 400;
+    line-height: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    & .l-header__nav-item {
+      padding: 11px 15px;
+    }
+  }
+}
+
+.l-header__close-btn {
+  position: relative;
+  width: 23.999px;
+  height: 23.999px;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  span {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: $color-sub;
+
+    &:nth-child(1) {
+      transform: translateY(-50%) rotate(45deg);
+    }
+    &:nth-child(2) {
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+}
+
+.l-header__nav-item--cta--sp {
+  background: $color-sub;
+  padding: 11px 12px;
+  border-radius: 14px;
+  color: $color-text;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.l-header__cart--sp {
+  padding: 24px 0;
+  border-top: 0.528px solid rgba(200, 168, 130, 0.2);
+  display: block;
+  position: fixed;
+  bottom: 0;
+
+  &-div {
+    margin-inline: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 61px;
+    color: $color-text;
+    background: $color-sub;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.4px;
+    display: flex;
+    gap: 8px;
+    border-radius: 17722700px;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -4px rgba(0, 0, 0, 0.1);
   }
 }

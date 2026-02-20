@@ -15,3 +15,21 @@ body {
 .inner {
   @include inner;
 }
+
+.br-pc {
+  @include mq("sp") {
+    display: none;
+  }
+
+  @include mq("tb") {
+    display: none;
+  }
+}
+
+.br-sp {
+  display: none;
+
+  @include mq("sp") {
+    display: block;
+  }
+}

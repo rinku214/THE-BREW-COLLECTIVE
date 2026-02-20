@@ -1,7 +1,9 @@
 @use "variables" as *;
+@use "sass:map";
 
 @mixin mq($bp) {
-  @media (max-width: map-get($breakpoints, $bp)) {
+  // map-get($breakpoints, $bp) を map.get($breakpoints, $bp) に変更
+  @media (max-width: map.get($breakpoints, $bp)) {
     @content;
   }
 }
