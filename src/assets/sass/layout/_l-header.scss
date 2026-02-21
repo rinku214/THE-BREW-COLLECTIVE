@@ -6,6 +6,16 @@
   position: fixed;
   z-index: 50;
   width: 100%;
+  top: 0;
+  height: 112px;
+
+  @include mq("sp") {
+    height: 72px;
+  }
+
+  @include mq("tb") {
+    height: 72px;
+  }
 
   &__inner {
     padding: 24px 32px;
