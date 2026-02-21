@@ -15,18 +15,21 @@ $main-gradation-color: linear-gradient(
   #e8d5c4,
   #faf7f2
 ); //　メイングラデーション
+
 $sub-gradation-color: linear-gradient(
-  #2c1810,
-  #4a3728 100%
+  180deg,
+  #2c1810 0%,
+  #3d2817 100%
 ); // サブグラデーション
+
 $accent-gradation-color: linear-gradient(
-  #c8a882,
-  #d4c4b0 50%,
-  #c8a882 100%
+  180deg,
+  #e8d5c4 0%,
+  #faf7f2 100%
 ); // アクセントグラデーション
 
-$font-family-base: "Inter", sans-serif; // ベースフォント
-$font-family-sub: "Playfair Display", serif; // サブフォント
+$font-family-base: "Inter"; // ベースフォント
+$font-family-sub: "Playfair Display"; // サブフォント
 
 $breakpoints: (
   sp: 768px,

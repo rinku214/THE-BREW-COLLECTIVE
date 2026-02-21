@@ -1,6 +1,6 @@
 @use "../foundation/" as *;
 
-.footer {
+.p-footer {
   border-top: 0.528px solid rgba(200, 168, 130, 0.2);
   background: $color-text;
 
@@ -199,7 +199,7 @@
   }
 }
 
-.copyright {
+.p-copyright {
   border-top: 0.528px solid rgba(200, 168, 130, 0.2);
   padding-top: 32.5px;
   margin-top: 64px;
