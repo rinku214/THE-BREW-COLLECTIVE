@@ -15,10 +15,13 @@ $main-gradation-color: linear-gradient(
   #e8d5c4,
   #faf7f2
 ); //　メイングラデーション
+
 $sub-gradation-color: linear-gradient(
-  #2c1810,
-  #4a3728 100%
+  180deg,
+  #2c1810 0%,
+  #3d2817 100%
 ); // サブグラデーション
+
 $accent-gradation-color: linear-gradient(
   180deg,
   #e8d5c4 0%,

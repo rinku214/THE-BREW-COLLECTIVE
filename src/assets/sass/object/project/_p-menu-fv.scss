@@ -6,6 +6,11 @@
   &__inner {
     padding-top: 80px;
     padding-bottom: 80px;
+
+    @include mq("sp") {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
   }
 
   &__content {
@@ -21,6 +26,11 @@
       line-height: 108px;
       position: relative;
 
+      @include mq("sp") {
+        font-size: 36px;
+        line-height: 54px;
+      }
+
       &::before {
         content: "";
         width: 95.996px;
@@ -30,6 +40,10 @@
         left: 50%;
         transform: translateX(-50%);
         bottom: -24px;
+
+        @include mq("sp") {
+          bottom: -16px;
+        }
       }
     }
   }
@@ -40,5 +54,11 @@
     font-size: 18px;
     font-weight: 400;
     line-height: 29.25px;
+
+    @include mq("sp") {
+      margin-top: 34px;
+      font-size: 12px;
+      line-height: 19.5px;
+    }
   }
 }

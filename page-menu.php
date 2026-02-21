@@ -19,12 +19,11 @@
     <div class="p-recommendation__inner inner">
 
         <div class="p-recommendation__title">
-            <div class="p-recommendation__title-main"></div>
-            <div class="p-recommendation__title-sub"></div>
+            <div class="p-recommendation__title-main">おすすめ</div>
+            <div class="p-recommendation__title-sub">FEATURED SELECTIONS</div>
         </div>
 
         <div class="p-recommendation__cards">
-
             <?php
             $args = array(
                 'post_type'      => 'post',
@@ -45,18 +44,24 @@
 
                     $title_sub = get_field('popular_title_sub');
                     $money     = get_field('popular_money');
+                    $categories = get_the_category();
                     ?>
 
                     <div class="p-recommendation__card">
-
                         <div class="p-recommendation__card-image">
-                            <div class="p-recommendation__card-tag"></div>
-                            <img src="<?php echo esc_url($img_url); ?>" alt="おすすめ商品画像">
+                            <div class="p-recommendation__card-tag">FEATURED</div>
+                            <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">
                         </div>
 
                         <div class="p-recommendation__card-textbox">
-
-                            <div class="p-recommendation__card-text-kinds">FEATURED</div>
+                            <div class="p-recommendation__card-text-kinds">
+                                <?php
+                                $kind = get_field_object('roduct_type');
+                                if ($kind && $kind['value']):
+                                    echo esc_html($kind['choices'][$kind['value']]);
+                                endif;
+                                ?>
+                            </div>
 
                             <div class="p-recommendation__card-text-title"><?php the_title(); ?></div>
 
@@ -64,14 +69,17 @@
                                 <div class="p-recommendation__card-text-explanation"><?php echo esc_html($title_sub); ?></div>
                             <?php endif; ?>
 
-                            <div class="p-recommendation__card-text-money">
-                                <?php if ($money): ?>
-                                    <span>¥</span><?php echo esc_html($money); ?>
-                                <?php endif; ?>
+                            <div class="p-recommendation__card-bottoms">
+                                <div class="p-recommendation__card-text-money">
+                                    <?php if ($money): ?>
+                                        <span>¥</span><?php echo esc_html($money); ?>
+                                    <?php endif; ?>
+                                </div>
+                                <button class="p-recommendation__card-cart-button">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/purs-icon.svg" alt="カートに入れる">
+                                </button>
                             </div>
-
                         </div>
-
                     </div>
 
                 <?php endwhile; ?>
@@ -79,7 +87,6 @@
             <?php else : ?>
                 <p>おすすめの商品が登録されていません</p>
             <?php endif; ?>
-
         </div>
 
     </div>

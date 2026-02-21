@@ -1,0 +1,242 @@
+@use "../../foundation/" as *;
+
+.p-recommendation {
+  background: $sub-gradation-color;
+
+  &__inner {
+    padding-top: 63px;
+    padding-bottom: 64px;
+
+    @include mq("sp") {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+  }
+
+  &__title {
+    color: $color-cream;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    @include mq("sp") {
+      gap: 12px;
+    }
+
+    &-main {
+      font-size: 52px;
+      font-weight: 500;
+      line-height: 78px;
+      font-family: $font-family-sub;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+
+      &::before,
+      &::after {
+        content: "";
+        background-image: url("#{$img-path}/ster-yellow-icon.svg");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        width: 19.996px;
+        height: 19.996px;
+      }
+
+      @include mq("sp") {
+        font-size: 32px;
+        line-height: 48px;
+      }
+    }
+
+    &-sub {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.7px;
+
+      @include mq("sp") {
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.6px;
+      }
+    }
+  }
+
+  &__cards {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(379px, 1fr));
+    gap: 32px;
+
+    @media (max-width: 374px) {
+      grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+    }
+
+    @include mq("sp") {
+      margin-top: 32px;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(327px, 1fr));
+    }
+
+    @include mq("tb") {
+      grid-template-columns: repeat(auto-fit, minmax(355px, 1fr));
+    }
+  }
+
+  &__card {
+    max-width: 379px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+
+    @include mq("sp") {
+      max-width: 327px;
+    }
+
+    @include mq("tb") {
+      max-width: 355px;
+    }
+
+    &-image {
+      display: flex;
+      position: relative;
+
+      img {
+        flex-shrink: 0;
+        border-radius: 16px 16px 0 0;
+      }
+    }
+
+    &-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: $color-dark-brown;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.6px;
+      padding: 4.5px 12px;
+      display: flex;
+      gap: 4px;
+      border-radius: 17722700px;
+      background: $color-accent;
+
+      @include mq("sp") {
+        top: 12px;
+        left: 12px;
+      }
+
+      &::before {
+        content: "";
+        background-image: url("#{$img-path}/ster-dark-icon.svg");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+        display: block;
+      }
+    }
+
+    &-textbox {
+      border-radius: 0 0 16px 16px;
+      background: $color-white;
+      padding: 24px 24px 27px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      @include mq("sp") {
+        padding: 16px 16px 20px;
+        gap: 8px;
+      }
+    }
+
+    &-text-kinds {
+      color: $color-accent;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      letter-spacing: 0.6px;
+      align-items: center;
+
+      @include mq("sp") {
+        padding: 4.5px 0;
+        font-size: 10px;
+        line-height: 15px;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    &-text-title {
+      color: $color-dark-brown;
+      font-family: $font-family-sub;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 32px;
+
+      @include mq("sp") {
+        font-size: 18px;
+        line-height: 28px;
+      }
+    }
+
+    &-text-explanation {
+      color: $color-dark-brown;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22.75px;
+
+      @include mq("sp") {
+        font-size: 12px;
+        line-height: 19.5px;
+      }
+    }
+
+    &-bottoms {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      align-items: center;
+      border-top: 0.528px solid #e0dcd7;
+
+      @include mq("sp") {
+        padding: 6px 0;
+      }
+    }
+
+    &-text-money {
+      color: $color-accent;
+      font-family: $font-family-sub;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 32px;
+
+      @include mq("sp") {
+        font-size: 18px;
+        line-height: 28px;
+      }
+    }
+
+    &-cart-button {
+      display: flex;
+      border-radius: 17722700px;
+      background-color: $color-dark-brown;
+      box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      padding: 12px;
+
+      img {
+        height: 19.996px;
+        flex-shrink: 0;
+        align-self: stretch;
+      }
+    }
+  }
+}
