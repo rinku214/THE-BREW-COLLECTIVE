@@ -44,6 +44,16 @@ body {
   text-align: center;
   align-items: center;
 
+  @include mq("sp") {
+    font-size: 32px;
+    line-height: 48px;
+  }
+
+  @include mq("tb") {
+    font-size: 32px;
+    line-height: 48px;
+  }
+
   &::before {
     content: "";
     position: absolute;

@@ -18,6 +18,11 @@
       line-height: 28px;
       margin-top: 50px;
       text-align: center;
+
+      @include mq("sp") {
+        font-size: 14px;
+        line-height: 20px;
+      }
     }
   }
 
