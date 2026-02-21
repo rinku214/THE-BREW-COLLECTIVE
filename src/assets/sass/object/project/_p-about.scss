@@ -1,0 +1,115 @@
+@use "../../foundation/" as *;
+
+.p-about {
+  background-image: url("#{$img-path}/front-about-bg-image.svg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+
+  &__inner {
+    padding-top: 128px;
+    padding-bottom: 128px;
+  }
+
+  &__contents {
+    display: flex;
+    gap: 64px;
+
+    @include mq("sp") {
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    @include mq("tb") {
+      flex-direction: column;
+    }
+  }
+
+  &__content {
+    padding-top: 49px;
+    padding-bottom: 49px;
+    width: 47.33%;
+
+    @include mq("sp") {
+      width: 100%;
+    }
+
+    @include mq("tb") {
+      width: 100%;
+    }
+
+    &-title {
+      color: $color-accent-sub;
+      font-family: $font-family-sub;
+      font-size: 60px;
+      font-weight: 500;
+      line-height: 75px;
+      white-space: nowrap;
+
+      @include mq("sp") {
+        font-size: 32px;
+        line-height: 40px;
+      }
+    }
+
+    &-texts {
+      margin-top: 24px;
+      margin-bottom: 31px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+
+      @include mq("sp") {
+        gap: 12px;
+        margin-top: 16px;
+        margin-bottom: 23px;
+      }
+    }
+
+    &-text {
+      color: $color-bg;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 29.25px;
+
+      @include mq("sp") {
+        font-size: 14px;
+        line-height: 22.75px;
+      }
+    }
+
+    &-button {
+      color: $color-text;
+      font-weight: 600;
+      line-height: 24px;
+      letter-spacing: 0.4px;
+      padding: 16px 40px;
+      border-radius: 17722700px;
+      background: $color-sub;
+      box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &__image {
+    background: rgba(255, 255, 255, 0);
+    box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.5);
+    display: flex;
+    width: 47.33%;
+
+    @include mq("sp") {
+      width: 100%;
+    }
+
+    @include mq("tb") {
+      width: 100%;
+    }
+
+    img {
+      flex-shrink: 0;
+      align-self: stretch;
+      border-radius: 24px;
+    }
+  }
+}

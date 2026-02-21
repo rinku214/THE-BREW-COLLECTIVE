@@ -144,4 +144,32 @@
     </div>
 </section>
 
+<section class="p-about">
+
+    <div class="p-about__inner inner">
+
+        <div class="p-about__contents">
+
+            <div class="p-about__content">
+                <h2 class="p-about__content-title">時を超えて</h2>
+                <h2 class="p-about__content-title">受け継がれる味</h2>
+
+                <div class="p-about__content-texts">
+                    <div class="p-about__content-text">THE BREW COLLECTIVEは、昼夜を問わずコーヒーの変革の瞬間を大切にしています。</div>
+                    <div class="p-about__content-text">マスターロースターが時計と調和して作業し、いつご来店いただいても、すべての豆が最高の状態に達するよう心がけています。</div>
+                </div>
+
+                <a href="#" class="p-about__content-button">ギフトを見る</a>
+
+            </div>
+
+            <div class="p-about__image">
+                <img src="<?php echo get_template_directory_uri(); ?>/img/milk-image.jpg" alt="ミルクを注ぐ画像">
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
 <?php get_footer(); ?>

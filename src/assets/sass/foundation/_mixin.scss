@@ -10,7 +10,7 @@
 
 @mixin inner {
   padding-inline: 90px;
-  max-width: 1280px;
+  max-width: calc(1280px + 90px*2);
   margin-inline: auto;
 
   @include mq(sp) {
