@@ -68,7 +68,7 @@
   &__cards {
     margin-top: 48px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(379px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(345px, 1fr));
     gap: 32px;
 
     @media (max-width: 374px) {
