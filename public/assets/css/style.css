@@ -93,7 +93,7 @@ body {
 
 .inner {
 	margin-inline: auto;
-	max-width: 1280px;
+	max-width: 1460px;
 	padding-inline: 90px;
 }
 
@@ -724,6 +724,77 @@ body {
 	padding: 15px 48px;
 }
 
+.p-about {
+	background-image: url("../../../img/front-about-bg-image.svg");
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.p-about__inner {
+	padding-bottom: 128px;
+	padding-top: 128px;
+}
+
+.p-about__contents {
+	display: flex;
+	gap: 64px;
+}
+
+.p-about__content {
+	padding-bottom: 49px;
+	padding-top: 49px;
+	width: 47.33%;
+}
+
+.p-about__content-title {
+	color: #e8d5c4;
+	font-family: "Playfair Display", serif;
+	font-size: 60px;
+	font-weight: 500;
+	line-height: 75px;
+	white-space: nowrap;
+}
+
+.p-about__content-texts {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	margin-bottom: 31px;
+	margin-top: 24px;
+}
+
+.p-about__content-text {
+	color: #d4c4b0;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 29.25px;
+}
+
+.p-about__content-button {
+	background: #c8a882;
+	border-radius: 17722700px;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	color: #1a0f0a;
+	font-weight: 600;
+	letter-spacing: 0.4px;
+	line-height: 24px;
+	padding: 16px 40px;
+}
+
+.p-about__image {
+	background: rgba(255, 255, 255, 0);
+	box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.5);
+	display: flex;
+	width: 47.33%;
+}
+
+.p-about__image img {
+	align-self: stretch;
+	border-radius: 24px;
+	flex-shrink: 0;
+}
+
 @media (max-width: 1024px) {
 
 .br-pc {
@@ -787,6 +858,18 @@ body {
 
 .p-popular-items__cards {
 	grid-template-columns: repeat(auto-fit, minmax(379px, 1fr));
+}
+
+.p-about__contents {
+	flex-direction: column;
+}
+
+.p-about__content {
+	width: 100%;
+}
+
+.p-about__image {
+	width: 100%;
 }
 
 }
@@ -901,6 +984,35 @@ body {
 .p-popular-items__card-btn {
 	font-size: 12px;
 	line-height: 16px;
+}
+
+.p-about__contents {
+	flex-direction: column;
+	gap: 32px;
+}
+
+.p-about__content {
+	width: 100%;
+}
+
+.p-about__content-title {
+	font-size: 32px;
+	line-height: 40px;
+}
+
+.p-about__content-texts {
+	gap: 12px;
+	margin-bottom: 23px;
+	margin-top: 16px;
+}
+
+.p-about__content-text {
+	font-size: 14px;
+	line-height: 22.75px;
+}
+
+.p-about__image {
+	width: 100%;
 }
 
 }
