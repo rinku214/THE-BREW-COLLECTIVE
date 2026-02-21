@@ -321,6 +321,180 @@ body {
 	padding: 15px 61px;
 }
 
+.footer {
+	background: #1a0f0a;
+	border-top: 0.528px solid rgba(200, 168, 130, 0.2);
+}
+
+.footer__inner {
+	padding: 24px 80px;
+}
+
+.footer__contents {
+	display: flex;
+	gap: 48px;
+	justify-content: space-around;
+}
+
+.footer__site-content {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: 264.113px;
+}
+
+.footer__site-content-logo {
+	color: #c8a882;
+	font-family: "Playfair Display", serif;
+	font-size: 30px;
+	font-weight: 500;
+	letter-spacing: 4.5px;
+	line-height: 36px;
+}
+
+.footer__site-content-text {
+	color: #e8d5c4;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 22.75px;
+}
+
+.footer__site-content-SNSs {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+}
+
+.footer__site-content-sns {
+	background: rgba(200, 168, 130, 0.2);
+	border-radius: 17722700px;
+	display: flex;
+	padding: 10px;
+}
+
+.footer__site-content-sns img {
+	flex-shrink: 0;
+	height: 19.996px;
+	width: 19.996px;
+}
+
+.footer__site-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: 264.121px;
+}
+
+.footer__site-nav-title {
+	color: #c8a882;
+	font-family: "Playfair Display", serif;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 28px;
+}
+
+.footer__site-nav-lists {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.footer__site-nav-list {
+	color: #e8d5c4;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+.footer__site-details {
+	width: 264.113px;
+}
+
+.footer__site-details-title {
+	color: #c8a882;
+	font-family: "Playfair Display", serif;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 28px;
+	margin-bottom: 24px;
+}
+
+.footer__site-details-days {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.footer__site-details-day {
+	color: #e8d5c4;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+.footer__site-details-time {
+	color: #c8a882;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.footer__site-details-last-order {
+	color: #e8d5c4;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 16px;
+	margin-bottom: 23.5px;
+}
+
+.footer__site-details-list {
+	align-items: center;
+	border-top: 0.528px solid rgba(232, 213, 196, 0.1);
+	color: #e8d5c4;
+	display: flex;
+	font-size: 14px;
+	font-weight: 400;
+	gap: 12px;
+	line-height: 20px;
+	padding-top: 25px;
+}
+
+.footer__site-details-list + .footer__site-details-list {
+	border: none;
+	margin-top: 12px;
+	padding-top: 0;
+}
+
+.footer__site-details-list img {
+	flex-shrink: 0;
+	height: 19.996px;
+	width: 19.996px;
+}
+
+.copyright {
+	border-top: 0.528px solid rgba(200, 168, 130, 0.2);
+	color: #e8d5c4;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	margin-top: 64px;
+	padding-top: 32.5px;
+}
+
+.copyright__text {
+	align-items: center;
+	text-align: center;
+}
+
+.copyright__texts {
+	align-items: center;
+	display: flex;
+	gap: 24px;
+	justify-content: center;
+	margin-top: 16px;
+}
+
 .p-fv {
 	background-image: url("../../../img/coffee-beans.png");
 	background-position: center center;
@@ -574,6 +748,30 @@ body {
 	display: block;
 }
 
+.footer__inner {
+	padding: 80px 16px;
+}
+
+.footer__contents {
+	flex-direction: column;
+}
+
+.footer__site-content {
+	width: 100%;
+}
+
+.footer__site-nav {
+	width: 100%;
+}
+
+.footer__site-details {
+	width: 100%;
+}
+
+.footer__site-details-days {
+	max-width: 295.168px;
+}
+
 .p-fv__title {
 	font-size: 90px;
 	line-height: 90px;
@@ -623,6 +821,30 @@ body {
 
 .l-header__lines {
 	display: block;
+}
+
+.footer__inner {
+	padding: 80px 16px;
+}
+
+.footer__contents {
+	flex-direction: column;
+}
+
+.footer__site-content {
+	width: 100%;
+}
+
+.footer__site-nav {
+	width: 100%;
+}
+
+.footer__site-details {
+	width: 100%;
+}
+
+.footer__site-details-days {
+	max-width: 295.168px;
 }
 
 .p-fv {

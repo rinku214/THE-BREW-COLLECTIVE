@@ -1,0 +1,230 @@
+@use "../foundation/" as *;
+
+.footer {
+  border-top: 0.528px solid rgba(200, 168, 130, 0.2);
+  background: $color-text;
+
+  &__inner {
+    padding: 24px 80px;
+
+    @include mq("sp") {
+      padding: 80px 16px;
+    }
+
+    @include mq("tb") {
+      padding: 80px 16px;
+    }
+  }
+
+  &__contents {
+    display: flex;
+    gap: 48px;
+    justify-content: space-around;
+
+    @include mq("sp") {
+      flex-direction: column;
+    }
+
+    @include mq("tb") {
+      flex-direction: column;
+    }
+  }
+
+  &__site-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 264.113px;
+
+    @include mq("sp") {
+      width: 100%;
+    }
+
+    @include mq("tb") {
+      width: 100%;
+    }
+
+    &-logo {
+      color: $color-sub;
+      font-family: $font-family-sub;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 36px;
+      letter-spacing: 4.5px;
+    }
+
+    &-text {
+      color: $color-accent-sub;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22.75px;
+    }
+
+    &-SNSs {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    &-sns {
+      display: flex;
+      border-radius: 17722700px;
+      background: rgba(200, 168, 130, 0.2);
+      padding: 10px;
+
+      img {
+        width: 19.996px;
+        height: 19.996px;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  &__site-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 264.121px;
+
+    @include mq("sp") {
+      width: 100%;
+    }
+
+    @include mq("tb") {
+      width: 100%;
+    }
+
+    &-title {
+      color: $color-sub;
+      font-family: $font-family-sub;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 28px;
+    }
+
+    &-lists {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &-list {
+      color: $color-accent-sub;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+  }
+
+  &__site-details {
+    width: 264.113px;
+
+    @include mq("sp") {
+      width: 100%;
+    }
+
+    @include mq("tb") {
+      width: 100%;
+    }
+
+    &-title {
+      color: $color-sub;
+      font-family: $font-family-sub;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 28px;
+      margin-bottom: 24px;
+    }
+
+    &-days {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+
+      @include mq("sp") {
+        max-width: 295.168px;
+      }
+
+      @include mq("tb") {
+        max-width: 295.168px;
+      }
+    }
+
+    &-day {
+      color: $color-accent-sub;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    &-time {
+      color: $color-sub;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+
+    &-last-order {
+      color: $color-accent-sub;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      margin-bottom: 23.5px;
+    }
+
+    &-list {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: $color-accent-sub;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      padding-top: 25px;
+      border-top: 0.528px solid rgba(232, 213, 196, 0.1);
+
+      & + & {
+        margin-top: 12px;
+        padding-top: 0;
+        border: none;
+      }
+
+      img {
+        width: 19.996px;
+        height: 19.996px;
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+.copyright {
+  border-top: 0.528px solid rgba(200, 168, 130, 0.2);
+  padding-top: 32.5px;
+  margin-top: 64px;
+
+  color: $color-accent-sub;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+
+  &__text {
+    text-align: center;
+    align-items: center;
+  }
+
+  &__texts {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: center;
+  }
+
+  &__policy {
+  }
+
+  &__tos {
+  }
+}
