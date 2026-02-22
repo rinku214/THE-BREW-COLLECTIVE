@@ -1,0 +1,47 @@
+@use "../../foundation/" as *;
+
+.p-gift-fv {
+  &__inner {
+  }
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  &__title {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-inline: auto;
+
+    &-img {
+      display: flex;
+
+      img {
+        width: 47.998px;
+        height: 47.998px;
+        flex-shrink: 0;
+
+        @include mq("sp") {
+          width: 23.999px;
+          height: 23.999px;
+        }
+      }
+    }
+
+    &-main {
+      @include mq("tb") {
+        font-size: 67px;
+      }
+
+      @include mq("sp") {
+        font-size: 30px;
+      }
+    }
+  }
+
+  &__text {
+  }
+}

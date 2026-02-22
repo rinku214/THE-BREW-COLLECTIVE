@@ -74,3 +74,65 @@ body {
     background: $color-sub;
   }
 }
+
+.p-page-fv-light {
+  background: $main-gradation-color;
+
+  &__inner {
+    padding-top: 80px;
+    padding-bottom: 80px;
+
+    @include mq("sp") {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+  }
+
+  &__content {
+  }
+
+  &__title {
+    &-main {
+      color: $color-main;
+      font-family: $font-family-sub;
+      font-size: 72px;
+      font-weight: 500;
+      line-height: 108px;
+      position: relative;
+      text-align: center;
+      align-items: center;
+
+      @include mq("sp") {
+        font-size: 36px;
+        line-height: 54px;
+      }
+
+      &::before {
+        content: "";
+        width: 95.996px;
+        height: 0.999px;
+        background: $color-sub;
+        position: absolute;
+        bottom: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  &__text {
+    margin-top: 58px;
+    color: $color-brown-sub;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 29.25px;
+    text-align: center;
+    align-items: center;
+
+    @include mq("sp") {
+      margin-top: 33px;
+      font-size: 12px;
+      line-height: 19.5px;
+    }
+  }
+}

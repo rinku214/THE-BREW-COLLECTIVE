@@ -33,13 +33,45 @@ function my_theme_scripts()
 }
 add_action('wp_enqueue_scripts', 'my_theme_scripts');
 
-// function register_custom_contents()
-// {
-//     $post_types = [
-//         'service-content' => 'サービス内容詳細',
-//         'skill_tool' => 'スキル_ツール',
-//         'works' => '実績一覧',
-//         'qualification' => '資格・認定'
-//     ];
-// }
-// add_action('init', 'register_custom_contents');
+/**
+ * カスタム投稿タイプ「ギフト」を追加
+ */
+function create_gift_post_type()
+{
+    register_post_type(
+        'gift',
+        array(
+            'labels' => array(
+                'name'          => 'ギフト',
+                'singular_name' => 'ギフト',
+                'add_new'       => '新規追加',
+                'add_new_item'  => '新しいギフトを追加',
+                'edit_item'     => 'ギフトを編集',
+                'all_items'     => 'ギフト一覧',
+                'search_items'  => 'ギフトを検索',
+            ),
+            'public'        => true,  
+            'has_archive'   => true,  
+            'menu_position' => 5,     
+            'hierarchical'  => false, 
+            'supports'      => array(
+                'title',      
+                'editor',     
+                'thumbnail',  
+                'excerpt',    
+                'custom-fields' 
+            ),
+            'show_in_rest'  => true,  
+        )
+    );
+
+    // ギフト専用のカテゴリー（タクソノミー)
+    register_taxonomy('gift_category', 'gift', array(
+        'labels' => array(
+            'name' => 'ギフトカテゴリー',
+        ),
+        'hierarchical' => true,
+        'show_in_rest' => true,
+    ));
+}
+add_action('init', 'create_gift_post_type');

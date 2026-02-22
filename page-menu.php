@@ -1,15 +1,17 @@
 <?php get_header(); ?>
 
-<div class="p-menu-fv">
-    <div class="p-menu-fv__inner inner">
+<div class="p-menu-fv p-page-fv-light">
+    <div class="p-menu-fv__inner p-page-fv p-page-fv-light__inner inner">
 
-        <div class="p-menu-fv__content">
+        <div class="p-menu-fv__content p-page-fv-light__content">
 
-            <div class="p-menu-fv__title">
-                <div class="p-menu-fv__title-main">メニュー</div>
+            <div class="p-menu-fv__title p-page-fv-light__title">
+
+                <div class="p-menu-fv__title-main p-page-fv-light__title-main">メニュー</div>
+
             </div>
 
-            <div class="p-menu-fv__text">こだわりの自家焙煎コーヒーと、厳選されたペストリーをお楽しみください</div>
+            <div class="p-menu-fv__text p-page-fv-light__text">こだわりの自家焙煎コーヒーと、厳選されたペストリーをお楽しみください</div>
         </div>
 
     </div>
@@ -76,7 +78,7 @@
                                     <?php endif; ?>
                                 </div>
                                 <button class="p-recommendation__card-cart-button">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/img/purs-icon.svg" alt="カートに入れる">
+                                    カートに入れる
                                 </button>
                             </div>
                         </div>
