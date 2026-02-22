@@ -840,7 +840,7 @@ body {
 }
 
 .p-recommendation {
-	background: linear-gradient(#2c1810, #4a3728 100%);
+	background: linear-gradient(180deg, #4a3728 0%, #3d2817 100%);
 }
 
 .p-recommendation__inner {
@@ -1297,6 +1297,56 @@ body {
 	width: 47.998px;
 }
 
+.p-gift-cards {
+	background: linear-gradient(180deg, #4a3728 0%, #3d2817 100%);
+}
+
+.p-gift-cards__inner {
+	display: grid;
+	gap: 32px;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	padding-bottom: 64px;
+	padding-top: 64px;
+}
+
+.p-gift__card {
+	align-items: center;
+	background: #2c1810;
+	border-radius: 16px;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	margin-inline: auto;
+	max-width: 378.8px;
+	padding: 32px;
+	text-align: center;
+	width: 100%;
+}
+
+.p-gift__card-svg {
+	background: #c8a882;
+	border-radius: 17722700px;
+	margin-inline: auto;
+	padding: 16px;
+	width: -moz-fit-content;
+	width: fit-content;
+}
+
+.p-gift__card-title {
+	color: #e8d5c4;
+	font-family: "Playfair Display";
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 32px;
+	margin-top: 16px;
+}
+
+.p-gift__card-text {
+	color: #d4c4b0;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	margin-top: 8px;
+}
+
 .p-gift-all-menus {
 	background: #faf7f2;
 }
@@ -1445,6 +1495,7 @@ body {
 	font-weight: 400;
 	line-height: 22.75px;
 	margin-bottom: auto;
+	overflow-wrap: break-word;
 }
 
 .p-gift-all-menus__card-bottoms {
@@ -1893,6 +1944,10 @@ body {
 
 .p-gift-fv__title-main {
 	font-size: 30px;
+}
+
+.p-gift-cards__inner {
+	grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
 }
 
 .p-gift-all-menus__cards {

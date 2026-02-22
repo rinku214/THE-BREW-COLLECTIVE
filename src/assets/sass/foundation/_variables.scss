@@ -16,8 +16,9 @@ $main-gradation-color: linear-gradient(
   #faf7f2
 ); //　メイングラデーション
 $sub-gradation-color: linear-gradient(
-  #2c1810,
-  #4a3728 100%
+  180deg,
+  #4a3728 0%,
+  #3d2817 100%
 ); // サブグラデーション
 $accent-gradation-color: linear-gradient(
   #c8a882,

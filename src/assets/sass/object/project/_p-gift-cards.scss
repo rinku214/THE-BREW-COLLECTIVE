@@ -1,1 +1,59 @@
 @use "../../foundation/" as *;
+
+.p-gift-cards {
+  background: $sub-gradation-color;
+
+  &__inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+
+    @include mq("sp") {
+      grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+    }
+  }
+}
+
+.p-gift__card {
+  max-width: 378.8px;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: $color-main;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  padding: 32px;
+  text-align: center;
+  align-items: center;
+
+  &-svg {
+    border-radius: 17722700px;
+    background: $color-sub;
+    padding: 16px;
+    width: fit-content;
+    margin-inline: auto;
+
+    svg {
+    }
+  }
+
+  &-title {
+    margin-top: 16px;
+    color: $color-accent-sub;
+    font-family: $font-family-sub;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+  }
+
+  &-text {
+    margin-top: 8px;
+    color: $color-bg;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+}
