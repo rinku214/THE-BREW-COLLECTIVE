@@ -122,4 +122,106 @@
     </div>
 </div>
 
+<section class="p-menu-all-menus">
+
+    <div class="p-menu-all-menus__inner inner">
+
+        <div class="p-menu-all-menus__category-buttons">
+            <div class="p-menu-all-menus__category-texts">
+                <img src="<?php echo get_template_directory_uri() ?>/img/category-icon.svg" alt="カテゴリーのアイコン">
+                カテゴリー
+            </div>
+
+            <button class="p-menu-all-menus__category-button is-active" data-filter="all">すべて</button>
+            <?php
+            $field_info = acf_get_field('roduct_type');
+
+            if ($field_info && isset($field_info['choices'])):
+                foreach ($field_info['choices'] as $value => $label): ?>
+                    <button class="p-menu-all-menus__category-button" data-filter="<?php echo esc_attr($value); ?>">
+                        <?php echo esc_html($label); ?>
+                    </button>
+            <?php endforeach;
+            endif; ?>
+        </div>
+
+        <div class="p-menu-all-menus__cards">
+            <?php
+            $all_posts_query = new WP_Query(array(
+                'post_type'      => 'post',
+                'posts_per_page' => -1,
+            ));
+
+            $all_posts = $all_posts_query->posts;
+
+            usort($all_posts, function ($a, $b) {
+                $a_featured = has_category('featured', $a->ID);
+                $b_featured = has_category('featured', $b->ID);
+                if ($a_featured && !$b_featured) return -1;
+                if (!$a_featured && $b_featured) return 1;
+                return strtotime($b->post_date) - strtotime($a->post_date);
+            });
+            ?>
+
+            <?php if ($all_posts) : ?>
+                <?php foreach ($all_posts as $post) : setup_postdata($post); ?>
+
+                    <?php
+                    $img_url = get_the_post_thumbnail_url(get_the_ID(), 'full') ?: get_template_directory_uri() . '/img/no-image.png';
+                    $title_sub = get_field('popular_title_sub');
+                    $money     = get_field('popular_money');
+                    $tags      = get_the_tags();
+
+                    $current_kind_value = get_field('roduct_type');
+                    $kind_object = get_field_object('roduct_type');
+                    $current_kind_label = ($kind_object && $current_kind_value) ? $kind_object['choices'][$current_kind_value] : '';
+                    ?>
+
+                    <div class="p-menu-all-menus__card" data-type="<?php echo esc_attr($current_kind_value); ?>">
+
+                        <div class="p-menu-all-menus__card-img">
+                            <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">
+
+                            <div class="p-menu-all-menus__card-category">
+                                <?php echo esc_html($current_kind_label); ?>
+                            </div>
+
+                            <div class="p-menu-all-menus__card-tags">
+                                <?php if ($tags) : ?>
+                                    <?php foreach ($tags as $tag) : ?>
+                                        <div class="p-menu-all-menus__card-tag"><?php echo esc_html($tag->name); ?></div>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
+                        <div class="p-menu-all-menus__card-textbox">
+                            <div class="p-menu-all-menus__card-title"><?php the_title(); ?></div>
+                            <div class="p-menu-all-menus__card-text"><?php echo esc_html($title_sub); ?></div>
+
+                            <div class="p-menu-all-menus__card-bottoms">
+                                <div class="p-menu-all-menus__card-text-money">
+                                    <?php if ($money): ?>
+                                        <span>¥</span><?php echo esc_html($money); ?>
+                                    <?php endif; ?>
+                                </div>
+                                <button class="p-menu-all-menus__card-cart-button">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/img/purs-icon.svg" alt="カートに入れる">
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                <?php endforeach;
+                wp_reset_postdata(); ?>
+            <?php else : ?>
+                <p>商品が登録されていません</p>
+            <?php endif; ?>
+        </div>
+
+    </div>
+
+</section>
+
 <?php get_footer(); ?>

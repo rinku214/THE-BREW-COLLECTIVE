@@ -102,7 +102,7 @@
                     <?php
                     $img_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
                     if (!$img_url) {
-                        $img_url = get_template_directory_uri() . '/assets/img/common/no-image.jpg';
+                        $img_url = get_template_directory_uri() . '/img/no-image.png';
                     }
 
                     $title_sub = get_field('popular_title_sub');
