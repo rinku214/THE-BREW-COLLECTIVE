@@ -1005,6 +1005,93 @@ body {
 	height: 19.996px;
 }
 
+.p-menu-discount {
+	background: linear-gradient(#c8a882, #d4c4b0 50%, #c8a882 100%);
+}
+
+.p-menu-discount__inner {
+	padding-bottom: 32px;
+	padding-top: 32px;
+}
+
+.p-menu-discount__contents {
+	align-items: center;
+	background: #2c1810;
+	border-radius: 16px;
+	box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.3);
+	display: flex;
+	gap: 65px;
+	justify-content: center;
+	padding: 32px;
+	position: relative;
+}
+
+.p-menu-discount__contents::before {
+	background: rgba(200, 168, 130, 0.3);
+	content: "";
+	height: 47.998px;
+	left: 52%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 0.999px;
+}
+
+.p-menu-discount__content {
+	display: flex;
+	gap: 12px;
+}
+
+.p-menu-discount__content-party-popper {
+	align-items: center;
+	display: flex;
+	justify-content: center;
+	text-align: center;
+}
+
+.p-menu-discount__content-party-popper img {
+	flex-shrink: 0;
+	height: 48px;
+	width: 48px;
+}
+
+.p-menu-discount__content-texts {
+	display: flex;
+	flex-direction: column;
+}
+
+.p-menu-discount__content-title {
+	color: #e8d5c4;
+	font-family: "Playfair Display";
+	font-size: 30px;
+	font-weight: 500;
+	line-height: 36px;
+}
+
+.p-menu-discount__content-title-sub {
+	color: #d4c4b0;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	margin-top: 4.1px;
+}
+
+.p-menu-discount__content-off {
+	color: #c8a882;
+	font-family: "Playfair Display";
+	font-size: 48px;
+	font-weight: 400;
+	line-height: 48px;
+}
+
+.p-menu-discount__content-off-text {
+	color: #e8d5c4;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	margin-top: 4.5px;
+}
+
 @media (max-width: 1024px) {
 
 body {
@@ -1093,6 +1180,21 @@ body {
 
 .p-recommendation__card {
 	max-width: 355px;
+}
+
+.p-menu-discount__contents {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(182px, 1fr));
+	text-align: center;
+}
+
+.p-menu-discount__contents::before {
+	display: none;
+}
+
+.p-menu-discount__content {
+	justify-content: center;
 }
 
 }
@@ -1345,6 +1447,48 @@ body {
 .p-recommendation__card-text-money {
 	font-size: 18px;
 	line-height: 28px;
+}
+
+.p-menu-discount__contents {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(278px, 1fr));
+	padding: 20px;
+	text-align: center;
+}
+
+.p-menu-discount__contents::before {
+	display: none;
+}
+
+.p-menu-discount__content {
+	justify-content: center;
+}
+
+.p-menu-discount__content-party-popper img {
+	height: 36px;
+	width: 30px;
+}
+
+.p-menu-discount__content-title {
+	font-size: 20px;
+	line-height: 28px;
+}
+
+.p-menu-discount__content-title-sub {
+	font-size: 12px;
+	line-height: 16px;
+	margin-top: 4px;
+}
+
+.p-menu-discount__content-off {
+	font-size: 30px;
+	line-height: 36px;
+}
+
+.p-menu-discount__content-off-text {
+	font-size: 12px;
+	line-height: 16px;
 }
 
 }

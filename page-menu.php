@@ -92,4 +92,34 @@
     </div>
 </section>
 
+<div class="p-menu-discount">
+    <div class="p-menu-discount__inner inner">
+
+        <div class="p-menu-discount__contents">
+
+            <div class="p-menu-discount__content">
+                <div class="p-menu-discount__content-party-popper">
+                    <img src="<?php echo get_template_directory_uri() ?>/img/party-popper-icon.png" alt="クラッカー">
+                </div>
+
+                <div class="p-menu-discount__content-texts">
+                    <div class="p-menu-discount__content-title">セットでお得！</div>
+                    <div class="p-menu-discount__content-title-sub">Set Meal Discount</div>
+                </div>
+            </div>
+
+            <div class="p-menu-discount__content">
+
+                <div class="p-menu-discount__content-texts">
+                    <div class="p-menu-discount__content-off">15% OFF</div>
+                    <div class="p-menu-discount__content-off-text">食べ物 + 飲み物で自動適用</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
 <?php get_footer(); ?>
