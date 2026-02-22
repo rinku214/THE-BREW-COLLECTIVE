@@ -893,6 +893,8 @@ body {
 }
 
 .p-recommendation__card {
+	display: flex;
+	flex-direction: column;
 	margin-left: auto;
 	margin-right: auto;
 	max-width: 379px;
@@ -942,6 +944,7 @@ body {
 	border-radius: 0 0 16px 16px;
 	display: flex;
 	flex-direction: column;
+	flex-grow: 1;
 	gap: 12px;
 	padding: 24px 24px 27px;
 }
@@ -968,6 +971,7 @@ body {
 	font-size: 14px;
 	font-weight: 400;
 	line-height: 22.75px;
+	margin-bottom: auto;
 }
 
 .p-recommendation__card-bottoms {
@@ -975,6 +979,7 @@ body {
 	border-top: 0.528px solid #e0dcd7;
 	display: flex;
 	justify-content: space-between;
+	margin-top: 12px;
 	padding: 8px 0;
 }
 
