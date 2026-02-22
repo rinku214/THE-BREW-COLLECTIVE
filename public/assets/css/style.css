@@ -125,7 +125,7 @@ body {
 }
 
 .p-page-fv-light {
-	background: linear-gradient(#e8d5c4, #faf7f2);
+	background: linear-gradient(180deg, #e8d5c4 0%, #faf7f2 100%);
 }
 
 .p-page-fv-light__inner {
@@ -1528,6 +1528,53 @@ body {
 	padding: 8px 20px;
 }
 
+.p-gift-service {
+	background: linear-gradient(180deg, #e8d5c4 0%, #faf7f2 100%);
+}
+
+.p-gift-service__inner {
+	padding-bottom: 64px;
+	padding-top: 64px;
+}
+
+.p-gift-service__title {
+	color: #2c1810;
+	font-family: "Playfair Display";
+	font-size: 48px;
+	font-weight: 500;
+	line-height: 72px;
+	position: relative;
+	text-align: center;
+}
+
+.p-gift-service__title::before {
+	background: #c8a882;
+	bottom: -24px;
+	content: "";
+	height: 0.999px;
+	left: 50%;
+	position: absolute;
+	transform: translateX(-50%);
+	width: 95.996px;
+}
+
+.p-gift-service__texts {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	margin-inline: auto;
+	margin-top: 56.5px;
+	max-width: 768px;
+	text-align: center;
+}
+
+.p-gift-service__text {
+	color: #4a3728;
+	font-weight: 400;
+	line-height: 26px;
+}
+
 @media (max-width: 1024px) {
 
 body {
@@ -1952,6 +1999,21 @@ body {
 	grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
 }
 
+.p-gift-service__title {
+	font-size: 28px;
+	line-height: 42px;
+}
+
+.p-gift-service__texts {
+	gap: 16px;
+	margin-top: 42px;
+}
+
+.p-gift-service__text {
+	font-size: 12px;
+	line-height: 19.5px;
+}
+
 }
 
 @media (max-width: 374px) {
@@ -1972,6 +2034,11 @@ body {
 
 .p-recommendation__cards {
 	grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+}
+
+.p-gift-service__title {
+	font-size: 26px;
+	line-height: 35px;
 }
 
 }

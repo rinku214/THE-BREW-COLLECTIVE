@@ -1,1 +1,68 @@
 @use "../../foundation/" as *;
+
+.p-gift-service {
+  background: $main-gradation-color;
+
+  &__inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  &__title {
+    color: $color-main;
+    text-align: center;
+    font-family: $font-family-sub;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 72px;
+    position: relative;
+
+    @media (max-width: 374px) {
+      font-size: 26px;
+      line-height: 35px;
+    }
+
+    @include mq("sp") {
+      font-size: 28px;
+      line-height: 42px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 95.996px;
+      height: 0.999px;
+      background: #c8a882;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  &__texts {
+    margin-top: 56.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+    align-items: center;
+    max-width: 768px;
+    margin-inline: auto;
+
+    @include mq("sp") {
+      margin-top: 42px;
+      gap: 16px;
+    }
+  }
+
+  &__text {
+    color: $color-brown-sub;
+    font-weight: 400;
+    line-height: 26px;
+
+    @include mq("sp") {
+      font-size: 12px;
+      line-height: 19.5px;
+    }
+  }
+}
