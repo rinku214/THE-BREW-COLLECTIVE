@@ -100,7 +100,11 @@
 
                     $title_sub = get_field('gift-product-description');
                     $money     = get_field('gift-money');
-                    $tags      = get_the_tags();
+
+                    $tag_1 = get_field('gift-product-tag');
+                    $tag_2 = get_field('gift-product-tag-2');
+
+                    $gift_tags = array_filter([$tag_1, $tag_2]);
 
                     $current_kind_label = get_field('gift-product-type');
                     ?>
@@ -115,12 +119,13 @@
                             </div>
 
                             <div class="p-gift-all-menus__card-tags">
-                                <?php if ($tags) : ?>
-                                    <?php foreach ($tags as $tag) : ?>
-                                        <div class="p-gift-all-menus__card-tag"><?php echo esc_html($tag->name); ?></div>
+                                <?php if (!empty($gift_tags)) : ?>
+                                    <?php foreach ($gift_tags as $tag_text) : ?>
+                                        <div class="p-gift-all-menus__card-tag"><?php echo esc_html($tag_text); ?></div>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
                             </div>
+
                         </div>
 
                         <div class="p-gift-all-menus__card-textbox JS-height-target">
@@ -136,7 +141,7 @@
                                     <?php endif; ?>
                                 </div>
                                 <button class="p-gift-all-menus__card-cart-button">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/img/purs-icon.svg" alt="カートに入れる">
+                                    カートに追加
                                 </button>
                             </div>
                         </div>
@@ -153,5 +158,25 @@
     </div>
 
 </section>
+
+<div class="p-gift-service">
+    <div class="p-gift-service__inner inner">
+
+        <div class="p-gift-service__title">ギフトサービスについて</div>
+
+        <div class="p-gift-service__texts">
+
+            <div class="p-gift-service__text">
+                すべてのギフト商品は、高級感のある専用ボックスに入れてお届けいたします。 無料でメッセージカードもお付けできますので、ご注文時にお申し付けください。
+            </div>
+
+            <div class="p-gift-service__text">
+                配送は通常2-3営業日でお届けします。お急ぎの場合は、店舗でのお渡しも承っております。
+            </div>
+
+        </div>
+
+    </div>
+</div>
 
 <?php get_footer(); ?>

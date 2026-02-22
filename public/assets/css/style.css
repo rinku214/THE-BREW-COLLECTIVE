@@ -1459,11 +1459,11 @@ body {
 
 .p-gift-all-menus__card-tag {
 	align-items: center;
-	background: rgba(42, 29, 28, 0.8);
+	background: rgba(200, 168, 130, 0.9);
 	border-radius: 17722700px;
-	color: #f5f5dc;
+	color: #1a0f0a;
 	font-size: 12px;
-	font-weight: 400;
+	font-weight: 600;
 	line-height: 16px;
 	padding: 7.5px 12px;
 	text-align: center;
@@ -1517,17 +1517,15 @@ body {
 }
 
 .p-gift-all-menus__card-cart-button {
-	background: #2a1d1c;
+	background: #c8a882;
 	border-radius: 17722700px;
-	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+	color: #1a0f0a;
 	display: flex;
-	padding: 12px;
-}
-
-.p-gift-all-menus__card-cart-button img {
-	align-self: stretch;
-	flex-shrink: 0;
-	height: 19.996px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+	padding: 8px 20px;
 }
 
 @media (max-width: 1024px) {
