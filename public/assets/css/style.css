@@ -89,7 +89,7 @@ body {
 	font-family: "Inter";
 	font-size: 16px;
 	font-weight: 500;
-	margin-top: 112px;
+	margin-top: 100px;
 }
 
 .inner {
@@ -165,9 +165,49 @@ body {
 	text-align: center;
 }
 
+.p-page-fv-dark {
+	background: linear-gradient(180deg, #2c1810 0%, #4a3728 100%);
+}
+
+.p-page-fv-dark__inner {
+	padding-bottom: 80px;
+	padding-top: 80px;
+}
+
+.p-page-fv-dark__title-main {
+	color: #e8d5c4;
+	font-family: "Playfair Display";
+	font-size: 72px;
+	font-weight: 500;
+	line-height: 108px;
+	position: relative;
+	text-align: center;
+}
+
+.p-page-fv-dark__title-main::before {
+	background: #c8a882;
+	bottom: -24px;
+	content: "";
+	height: 0.999px;
+	left: 50%;
+	position: absolute;
+	transform: translateX(-50%);
+	width: 95.996px;
+}
+
+.p-page-fv-dark__text {
+	color: #d4c4b0;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 29.25px;
+	margin-top: 58px;
+	text-align: center;
+}
+
 .l-header {
 	background: #1a0f0a;
 	box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+	height: 100px;
 	position: fixed;
 	top: 0;
 	width: 100%;
@@ -1575,6 +1615,177 @@ body {
 	line-height: 26px;
 }
 
+.p-store-information__cards {
+	background: #faf7f2;
+}
+
+.p-store-information__cards--inner {
+	display: grid;
+	gap: 32px;
+	grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+	padding-bottom: 80px;
+	padding-top: 80px;
+}
+
+.p-store-information__card {
+	background: #ffffff;
+	border-radius: 16px;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	margin-inline: auto;
+	max-width: 584px;
+	padding: 32px;
+	width: 100%;
+}
+
+.p-store-information__card-header {
+	display: flex;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.p-store-information__card-title {
+	color: #2c1810;
+	font-family: "Playfair Display";
+	font-size: 30px;
+	font-weight: 500;
+	line-height: 36px;
+	margin-bottom: 12px;
+}
+
+.p-store-information__card-body {
+	width: 100%;
+}
+
+.p-store-information__card-footer {
+	border-top: 0.5px solid #e0dcd7;
+	padding-top: 24.5px;
+}
+
+.p-store-information__card-header.p-store-information__card-header--opening-hours {
+	margin-bottom: 0;
+}
+
+.p-store-information__card-body.p-store-information__card-body--opening-hours {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.p-store-information__card-title.p-store-information__card-title--opening-hours {
+	margin-bottom: 0;
+}
+
+.p-store-information__card-footer.p-store-information__card-footer--opening-hours {
+	padding-top: 12px;
+}
+
+.p-store-information__note {
+	color: #4a3728;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 22.75px;
+}
+
+.p-store-information__icon {
+	background: #c8a882;
+	border-radius: 17722700px;
+	display: flex;
+	height: -moz-fit-content;
+	height: fit-content;
+	padding: 16px;
+	width: -moz-fit-content;
+	width: fit-content;
+}
+
+.p-store-information__icon svg {
+	flex-shrink: 0;
+	height: 24px;
+	width: 24px;
+}
+
+.p-store-information__address-list {
+	color: #4a3728;
+	font-weight: 400;
+	line-height: 26px;
+}
+
+.p-store-information__row {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+}
+
+.p-store-information__label {
+	color: #4a3728;
+	font-weight: 400;
+	line-height: 24px;
+}
+
+.p-store-information__value {
+	color: #4a3728;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.p-store-information__note--accent {
+	color: #c8a882;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.p-store-information__row.p-store-information__row--link {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	justify-content: left;
+}
+
+.p-store-information__row.p-store-information__row--link + .p-store-information__row.p-store-information__row--link {
+	margin-top: 12px;
+}
+
+.p-store-information__icon-small {
+	align-items: center;
+	display: flex;
+}
+
+.p-store-information__icon-small img {
+	flex-shrink: 0;
+	height: 15.994px;
+	width: 15.994px;
+}
+
+.p-store-information__seat-details {
+	border-top: 0.528px solid #e0dcd7;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(3, 1fr);
+	margin-top: 12px;
+	padding-top: 13px;
+}
+
+.p-store-information__seat-item {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.p-store-information__seat-label {
+	color: #4a3728;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+.p-store-information__seat-value {
+	color: #c8a882;
+	font-family: "Playfair Display";
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 28px;
+}
+
 @media (max-width: 1024px) {
 
 body {
@@ -1588,6 +1799,10 @@ body {
 .main-title {
 	font-size: 32px;
 	line-height: 48px;
+}
+
+.l-header {
+	height: 60px;
 }
 
 .l-header__inner {
@@ -1684,6 +1899,12 @@ body {
 	font-size: 67px;
 }
 
+.p-store-information__card-title {
+	font-size: 20px;
+	line-height: 28px;
+	margin-bottom: 8px;
+}
+
 }
 
 @media (max-width: 768px) {
@@ -1723,6 +1944,26 @@ body {
 	font-size: 12px;
 	line-height: 19.5px;
 	margin-top: 33px;
+}
+
+.p-page-fv-dark__inner {
+	padding-bottom: 31px;
+	padding-top: 31px;
+}
+
+.p-page-fv-dark__title-main {
+	font-size: 36px;
+	line-height: 54px;
+}
+
+.p-page-fv-dark__text {
+	font-size: 12px;
+	line-height: 19.5px;
+	margin-top: 33.5px;
+}
+
+.l-header {
+	height: 60px;
 }
 
 .l-header__inner {
@@ -2012,6 +2253,83 @@ body {
 .p-gift-service__text {
 	font-size: 12px;
 	line-height: 19.5px;
+}
+
+.p-store-information__cards--inner {
+	gap: 24px;
+	grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+	padding-bottom: 48px;
+	padding-top: 48px;
+}
+
+.p-store-information__card {
+	border-radius: 14px;
+	padding: 24px;
+}
+
+.p-store-information__card-header {
+	margin-bottom: 16px;
+}
+
+.p-store-information__card-footer {
+	padding-top: 16.5px;
+}
+
+.p-store-information__card-body.p-store-information__card-body--opening-hours {
+	gap: 8px;
+}
+
+.p-store-information__note {
+	font-size: 12px;
+	line-height: 19.5px;
+}
+
+.p-store-information__note.p-store-information__note--accent {
+	line-height: 16px;
+}
+
+.p-store-information__icon {
+	padding: 12px;
+}
+
+.p-store-information__icon svg {
+	height: 20px;
+	width: 20px;
+}
+
+.p-store-information__address-list {
+	font-size: 14px;
+	line-height: 22.75px;
+}
+
+.p-store-information__label {
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.p-store-information__value {
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+.p-store-information__row.p-store-information__row--link + .p-store-information__row.p-store-information__row--link {
+	margin-top: 8px;
+}
+
+.p-store-information__seat-label {
+	font-size: 9.8px;
+	font-weight: 600;
+	line-height: 14px;
+}
+
+.p-store-information__seat-value {
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.p-store-information__value.p-store-information__value--font-weight {
+	font-weight: 600;
 }
 
 }

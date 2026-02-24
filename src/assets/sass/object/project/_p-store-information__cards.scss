@@ -1,0 +1,264 @@
+@use "../../foundation/" as *;
+
+.p-store-information__cards {
+  background: #faf7f2;
+
+  &--inner {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 32px;
+
+    @include mq("sp") {
+      padding-top: 48px;
+      padding-bottom: 48px;
+      grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+      gap: 24px;
+    }
+  }
+}
+
+.p-store-information__card {
+  border-radius: 16px;
+  background: $color-white;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  padding: 32px;
+  max-width: 584px;
+  width: 100%;
+  margin-inline: auto;
+
+  @include mq("sp") {
+    padding: 24px;
+    border-radius: 14px;
+  }
+
+  &-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    @include mq("sp") {
+      margin-bottom: 16px;
+    }
+  }
+
+  &-title {
+    color: $color-main;
+    font-family: $font-family-sub;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 36px;
+    margin-bottom: 12px;
+
+    @include mq("tb") {
+      font-size: 20px;
+      line-height: 28px;
+      margin-bottom: 8px;
+    }
+  }
+
+  &-body {
+    width: 100%;
+  }
+
+  &-footer {
+    border-top: 0.5px solid #e0dcd7;
+    padding-top: 24.5px;
+
+    @include mq("sp") {
+      padding-top: 16.5px;
+    }
+  }
+}
+
+.p-store-information__card-header.p-store-information__card-header--opening-hours {
+  margin-bottom: 0;
+}
+.p-store-information__card-body.p-store-information__card-body--opening-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include mq("sp") {
+    gap: 8px;
+  }
+}
+
+.p-store-information__card-title.p-store-information__card-title--opening-hours {
+  margin-bottom: 0;
+}
+
+.p-store-information__card-footer.p-store-information__card-footer--opening-hours {
+  padding-top: 12px;
+}
+
+.p-store-information__note {
+  color: $color-brown-sub;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22.75px;
+
+  @include mq("sp") {
+    font-size: 12px;
+    line-height: 19.5px;
+  }
+}
+
+.p-store-information__note.p-store-information__note--accent {
+  @include mq("sp") {
+    line-height: 16px;
+  }
+}
+
+.p-store-information__icon {
+  display: flex;
+  padding: 16px;
+  border-radius: 17722700px;
+  background: $color-sub;
+  width: fit-content;
+  height: fit-content;
+
+  @include mq("sp") {
+    padding: 12px;
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    @include mq("sp") {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+.p-store-information__address-list {
+  color: $color-brown-sub;
+  font-weight: 400;
+  line-height: 26px;
+
+  @include mq("sp") {
+    font-size: 14px;
+    line-height: 22.75px;
+  }
+}
+
+.p-store-information__address-item {
+}
+
+.p-store-information__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.p-store-information__label {
+  color: $color-brown-sub;
+  font-weight: 400;
+  line-height: 24px;
+
+  @include mq("sp") {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+.p-store-information__value {
+  color: $color-brown-sub;
+  font-weight: 600;
+  line-height: 24px;
+
+  @include mq("sp") {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+}
+
+.p-store-information__note--accent {
+  color: $color-sub;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.p-store-information__row.p-store-information__row--link {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: left;
+
+  & + & {
+    margin-top: 12px;
+
+    @include mq("sp") {
+      margin-top: 8px;
+    }
+  }
+}
+
+.p-store-information__icon-small {
+  display: flex;
+  align-items: center;
+
+  img {
+    width: 15.994px;
+    height: 15.994px;
+    flex-shrink: 0;
+  }
+}
+
+.p-store-information__row.p-store-information__row--border {
+}
+
+.p-store-information__seat-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 13px;
+  margin-top: 12px;
+  border-top: 0.528px solid #e0dcd7;
+}
+
+.p-store-information__seat-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.p-store-information__seat-label {
+  color: $color-brown-sub;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+
+  @include mq("sp") {
+    font-size: 9.8px;
+    font-weight: 600;
+    line-height: 14px;
+  }
+}
+
+.p-store-information__seat-value {
+  color: $color-sub;
+  font-family: $font-family-sub;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+
+  @include mq("sp") {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.p-store-information__value.p-store-information__value--font-weight {
+  @include mq("sp") {
+    font-weight: 600;
+  }
+}
