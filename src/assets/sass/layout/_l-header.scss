@@ -7,6 +7,15 @@
   z-index: 50;
   width: 100%;
   top: 0;
+  height: 100px;
+
+  @include mq("sp") {
+    height: 60px;
+  }
+
+  @include mq("tb") {
+    height: 60px;
+  }
 
   &__inner {
     padding: 24px 32px;
