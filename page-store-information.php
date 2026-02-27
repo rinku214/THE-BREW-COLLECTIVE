@@ -163,4 +163,28 @@
     </div>
 </div>
 
+<div class="p-store-information-map">
+    <div class="p-store-information-map__inner inner">
+        <div class="p-store-information-map__title">アクセスマップ</div>
+
+        <div class="p-store-information-map__googleMap">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.8254544793112!2d139.76255968885494!3d35.6812996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bfbd89f700b%3A0x277c49ba34ed38!2z5p2x5Lqs6aeF!5e0!3m2!1sja!2sjp!4v1772195678342!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</div>
+
+<div class="p-store-information-ambience">
+    <div class="p-store-information-ambience__inner inner">
+
+        <div class="p-store-information-ambience__title">店舗の雰囲気</div>
+
+        <div class="p-store-information-ambience__images">
+            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>" alt=""></div>
+            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>" alt=""></div>
+            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>" alt=""></div>
+        </div>
+
+    </div>
+</div>
+
 <?php get_footer(); ?>

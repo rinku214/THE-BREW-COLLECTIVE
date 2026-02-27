@@ -1786,6 +1786,48 @@ body {
 	line-height: 28px;
 }
 
+.p-store-information-map {
+	background: linear-gradient(180deg, #fff 0%, #faf7f2 100%);
+}
+
+.p-store-information-map__inner {
+	padding-bottom: 80px;
+	padding-top: 80px;
+}
+
+.p-store-information-map__title {
+	color: #2c1810;
+	font-family: "Playfair Display";
+	font-size: 48px;
+	font-weight: 500;
+	line-height: 72px;
+	margin-bottom: 65px;
+	position: relative;
+	text-align: center;
+}
+
+.p-store-information-map__title::before {
+	background: #c8a882;
+	bottom: -16px;
+	content: "";
+	height: 0.999px;
+	left: 50%;
+	position: absolute;
+	transform: translateX(-50%);
+	width: 95.996px;
+}
+
+.p-store-information-map__googleMap {
+	background: #e8d5c4;
+	border-radius: 16px;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+.p-store-information-map__googleMap iframe {
+	height: 675px;
+	width: 100%;
+}
+
 @media (max-width: 1024px) {
 
 body {
