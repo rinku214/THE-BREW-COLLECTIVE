@@ -1871,6 +1871,27 @@ body {
 	flex-shrink: 0;
 }
 
+.p-order-fv__content {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+}
+
+.p-order-fv__img {
+	display: flex;
+}
+
+.p-order-fv__img svg {
+	flex-shrink: 0;
+	height: 47.998px;
+	width: 47.998px;
+}
+
+.p-order-fv__title-main {
+	font-size: 67px;
+}
+
 @media (max-width: 1024px) {
 
 body {
@@ -2457,6 +2478,16 @@ body {
 
 .p-store-information-ambience__image {
 	margin-inline: auto;
+}
+
+.p-order-fv__img svg {
+	height: 23.999px;
+	width: 23.999px;
+}
+
+.p-order-fv__title-main {
+	font-size: 30px;
+	line-height: 35px;
 }
 
 }

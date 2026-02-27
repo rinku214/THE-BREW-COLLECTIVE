@@ -1,0 +1,42 @@
+@use "../../foundation/" as *;
+
+.p-order-fv {
+  &__inner {
+  }
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__img {
+    display: flex;
+
+    svg {
+      width: 47.998px;
+      height: 47.998px;
+      flex-shrink: 0;
+
+      @include mq("sp") {
+        width: 23.999px;
+        height: 23.999px;
+      }
+    }
+  }
+
+  &__title {
+    &-main {
+      font-size: 67px;
+
+      @include mq("sp") {
+        font-size: 30px;
+        line-height: 35px;
+      }
+    }
+  }
+
+  &__text {
+  }
+}
