@@ -179,9 +179,9 @@
         <div class="p-store-information-ambience__title">店舗の雰囲気</div>
 
         <div class="p-store-information-ambience__images">
-            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>" alt=""></div>
-            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>" alt=""></div>
-            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>" alt=""></div>
+            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image01.png" alt="店舗テラスの画像"></div>
+            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image02.png" alt="店内の画像"></div>
+            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image03.png" alt="店内の画像"></div>
         </div>
 
     </div>

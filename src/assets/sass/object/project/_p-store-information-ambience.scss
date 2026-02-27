@@ -1,0 +1,75 @@
+@use "../../foundation/" as *;
+
+.p-store-information-ambience {
+  background: #faf7f2;
+
+  &__inner {
+    padding-top: 80px;
+    padding-bottom: 80px;
+
+    @include mq("sp") {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+  }
+
+  &__title {
+    text-align: center;
+    font-family: $font-family-sub;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 72px;
+    position: relative;
+
+    @include mq("sp") {
+      font-size: 28px;
+      line-height: 42px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 95.996px;
+      height: 0.999px;
+      background: $color-sub;
+    }
+  }
+
+  &__images {
+    margin-top: 65px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+
+    @include mq("tb") {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    @include mq("sp") {
+      grid-template-columns: repeat(1, 1fr);
+      margin-top: 50px;
+    }
+  }
+
+  &__image {
+    @include mq("tb") {
+      margin-inline: auto;
+    }
+
+    @include mq("sp") {
+      margin-inline: auto;
+    }
+
+    img {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0);
+      box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+    }
+  }
+}

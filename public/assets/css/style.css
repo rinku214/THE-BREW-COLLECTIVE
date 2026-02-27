@@ -1828,6 +1828,49 @@ body {
 	width: 100%;
 }
 
+.p-store-information-ambience {
+	background: #faf7f2;
+}
+
+.p-store-information-ambience__inner {
+	padding-bottom: 80px;
+	padding-top: 80px;
+}
+
+.p-store-information-ambience__title {
+	font-family: "Playfair Display";
+	font-size: 48px;
+	font-weight: 500;
+	line-height: 72px;
+	position: relative;
+	text-align: center;
+}
+
+.p-store-information-ambience__title::before {
+	background: #c8a882;
+	bottom: -16px;
+	content: "";
+	height: 0.999px;
+	left: 50%;
+	position: absolute;
+	transform: translateX(-50%);
+	width: 95.996px;
+}
+
+.p-store-information-ambience__images {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(3, 1fr);
+	margin-top: 65px;
+}
+
+.p-store-information-ambience__image img {
+	background: rgba(255, 255, 255, 0);
+	border-radius: 16px;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	flex-shrink: 0;
+}
+
 @media (max-width: 1024px) {
 
 body {
@@ -1945,6 +1988,14 @@ body {
 	font-size: 20px;
 	line-height: 28px;
 	margin-bottom: 8px;
+}
+
+.p-store-information-ambience__images {
+	grid-template-columns: repeat(1, 1fr);
+}
+
+.p-store-information-ambience__image {
+	margin-inline: auto;
 }
 
 }
@@ -2372,6 +2423,40 @@ body {
 
 .p-store-information__value.p-store-information__value--font-weight {
 	font-weight: 600;
+}
+
+.p-store-information-map__inner {
+	padding-bottom: 48px;
+	padding-top: 48px;
+}
+
+.p-store-information-map__title {
+	font-size: 28px;
+	line-height: 42px;
+	margin-bottom: 50px;
+}
+
+.p-store-information-map__googleMap iframe {
+	height: 450px;
+}
+
+.p-store-information-ambience__inner {
+	padding-bottom: 48px;
+	padding-top: 48px;
+}
+
+.p-store-information-ambience__title {
+	font-size: 28px;
+	line-height: 42px;
+}
+
+.p-store-information-ambience__images {
+	grid-template-columns: repeat(1, 1fr);
+	margin-top: 50px;
+}
+
+.p-store-information-ambience__image {
+	margin-inline: auto;
 }
 
 }
