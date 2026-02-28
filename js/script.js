@@ -20,26 +20,68 @@ jQuery(function ($) {
   });
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-    const buttons = document.querySelectorAll('.p-menu-all-menus__category-button');
-    const cards = document.querySelectorAll('.p-menu-all-menus__card');
+document.addEventListener("DOMContentLoaded", function () {
+  const buttons = document.querySelectorAll(
+    ".p-menu-all-menus__category-button",
+  );
+  const cards = document.querySelectorAll(".p-menu-all-menus__card");
 
-    buttons.forEach(button => {
-        button.addEventListener('click', () => {
-            const filter = button.getAttribute('data-filter');
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.getAttribute("data-filter");
 
-            buttons.forEach(btn => btn.classList.remove('is-active'));
-            button.classList.add('is-active');
+      buttons.forEach((btn) => btn.classList.remove("is-active"));
+      button.classList.add("is-active");
 
-            cards.forEach(card => {
-                const cardType = card.getAttribute('data-type');
-                // all または 一致する場合に表示
-                if (filter === 'all' || filter === cardType) {
-                    card.style.display = ''; // デフォルト(flex等)に戻す
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
+      cards.forEach((card) => {
+        const cardType = card.getAttribute("data-type");
+        // all または 一致する場合に表示
+        if (filter === "all" || filter === cardType) {
+          card.style.display = ""; // デフォルト(flex等)に戻す
+        } else {
+          card.style.display = "none";
+        }
+      });
     });
+  });
+});
+
+const cards = document.querySelectorAll(".js-card");
+
+/* 親 */
+document.querySelectorAll(".js-filter-type").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const type = btn.dataset.type;
+
+    cards.forEach((card) => {
+      if (card.dataset.type === type) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+});
+
+/* 子 */
+document.querySelectorAll(".js-filter-genre").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const type = btn.dataset.type;
+    const genre = btn.dataset.genre;
+
+    cards.forEach((card) => {
+      if (card.dataset.type === type && card.dataset.genre === genre) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+});
+
+/* 全て */
+document.querySelector(".js-filter-all").addEventListener("click", () => {
+  cards.forEach((card) => {
+    card.style.display = "";
+  });
 });
