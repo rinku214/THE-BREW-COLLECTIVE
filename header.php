@@ -20,14 +20,14 @@
 
             <nav class="l-header__nav">
                 <ul class="l-header__nav-list">
-                    <li class="l-header__nav-item"><a href="#">ホーム</a></li>
-                    <li class="l-header__nav-item"><a href="#">メニュー</a></li>
-                    <li class="l-header__nav-item"><a href="#">ギフト</a></li>
-                    <li class="l-header__nav-item"><a href="#">店舗情報</a></li>
-                    <li class="l-header__nav-item l-header__nav-item--cta"><a href="#">オンライン注文</a></li>
+                    <li class="l-header__nav-item"><a href="<?php echo home_url(); ?>">ホーム</a></li>
+                    <li class="l-header__nav-item"><a href="<?php echo home_url('menu'); ?>">メニュー</a></li>
+                    <li class="l-header__nav-item"><a href="<?php echo home_url('gift'); ?>">ギフト</a></li>
+                    <li class="l-header__nav-item"><a href="<?php echo home_url('store-information'); ?>">店舗情報</a></li>
+                    <li class="l-header__nav-item l-header__nav-item--cta"><a href="<?php echo home_url('order'); ?>">オンライン注文</a></li>
                 </ul>
 
-                <a href="#" class="l-header__cart">
+                <a href="<?php echo home_url('order'); ?>" class="l-header__cart">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_1_232)">
                             <path d="M5.33121 14.661C5.69925 14.661 5.99762 14.3627 5.99762 13.9946C5.99762 13.6266 5.69925 13.3282 5.33121 13.3282C4.96316 13.3282 4.66479 13.6266 4.66479 13.9946C4.66479 14.3627 4.96316 14.661 5.33121 14.661Z" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
@@ -63,13 +63,13 @@
 
         </div>
         <ul class="l-header__nav-drawer--list">
-            <li class="l-header__nav-item"><a href="#">ホーム</a></li>
-            <li class="l-header__nav-item"><a href="#">メニュー</a></li>
-            <li class="l-header__nav-item"><a href="#">ギフト</a></li>
-            <li class="l-header__nav-item"><a href="#">店舗情報</a></li>
-            <li class="l-header__nav-item l-header__nav-item--cta--sp"><a href="#">オンライン注文</a></li>
+            <li><a class="l-header__nav-item" href="<?php echo home_url(); ?>">ホーム</a></li>
+            <li><a class="l-header__nav-item" href="<?php echo home_url('menu'); ?>">メニュー</a></li>
+            <li><a class="l-header__nav-item" href="<?php echo home_url('gift'); ?>">ギフト</a></li>
+            <li><a class="l-header__nav-item" href="<?php echo home_url('store-information'); ?>">店舗情報</a></li>
+            <li><a class="l-header__nav-item l-header__nav-item--cta--sp" href="<?php echo home_url('order'); ?>">オンライン注文</a></li>
         </ul>
-        <a href="#" class="l-header__cart--sp">
+        <a href="<?php echo home_url('order'); ?>" class="l-header__cart--sp">
             <div class="l-header__cart--sp-div">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_1_232)">

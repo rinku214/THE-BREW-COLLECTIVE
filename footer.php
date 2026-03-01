@@ -13,9 +13,9 @@
                 </div>
 
                 <div class="footer__site-content-SNSs">
-                    <div class="footer__site-content-sns"><img src="<?php echo get_template_directory_uri() ?>/img/instagram-icon.svg" alt="インスタグラムアイコン"></div>
-                    <div class="footer__site-content-sns"><img src="<?php echo get_template_directory_uri() ?>/img/facebook-icon.svg" alt="フェイスブックアイコン"></div>
-                    <div class="footer__site-content-sns"><img src="<?php echo get_template_directory_uri() ?>/img/twitter-icon.svg" alt="ツイッターアイコン"></div>
+                    <a href="https://instagram.com" class="footer__site-content-sns"><img src="<?php echo get_template_directory_uri() ?>/img/instagram-icon.svg" alt="インスタグラムアイコン"></a>
+                    <a href="https://facebook.com" class="footer__site-content-sns"><img src="<?php echo get_template_directory_uri() ?>/img/facebook-icon.svg" alt="フェイスブックアイコン"></a>
+                    <a href="https://x.com" class="footer__site-content-sns"><img src="<?php echo get_template_directory_uri() ?>/img/twitter-icon.svg" alt="ツイッターアイコン"></a>
                 </div>
 
             </div>
@@ -23,11 +23,10 @@
             <nav class="footer__site-nav">
                 <div class="footer__site-nav-title">ナビゲーション</div>
                 <ul class="footer__site-nav-lists">
-                    <li class="footer__site-nav-list"><a href=""></a>メニュー</li>
-                    <li class="footer__site-nav-list"><a href=""></a>ギフト</li>
-                    <li class="footer__site-nav-list"><a href=""></a>オンライン注文</li>
-                    <li class="footer__site-nav-list"><a href=""></a>店舗情報</li>
-                    <li class="footer__site-nav-list"><a href=""></a>採用情報</li>
+                    <li class="footer__site-nav-list"><a href="<?php echo home_url('menu'); ?>">メニュー</a></li>
+                    <li class="footer__site-nav-list"><a href="<?php echo home_url('gift'); ?>">ギフト</a></li>
+                    <li class="footer__site-nav-list"><a href="<?php echo home_url('store-information'); ?>">店舗情報</a></li>
+                    <li class="footer__site-nav-list"><a href="<?php echo home_url('order'); ?>">オンライン注文</a></li>
                 </ul>
             </nav>
 

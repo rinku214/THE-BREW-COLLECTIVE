@@ -1,7 +1,6 @@
 @use "../../foundation/" as *;
 
 .p-fv {
-  overflow: hidden;
   background-image: url("#{$img-path}/coffee-beans.png");
   background-repeat: no-repeat;
   background-position: center center;

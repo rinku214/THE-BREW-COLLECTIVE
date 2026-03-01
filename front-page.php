@@ -4,12 +4,12 @@
     <div class="p-fv__inner inner">
 
         <div class="p-fv__texts">
-            <div class="p-fv__title">時が紡ぐ</div>
-            <div class="p-fv__title">至高の一杯</div>
-            <div class="p-fv__title--sub">24時間、変わらぬ品質でお届けする本格焙煎コーヒー</div>
-            <div class="p-fv__text">昼夜を問わず、最高のコーヒー体験をお届けします。</div>
-            <div class="p-fv__text">世界各地から厳選された豆を、熟練の焙煎士が丁寧に焙煎。</div>
-            <div class="p-fv__text">いつでも、新鮮な一杯をお楽しみいただけます。</div>
+            <div class="p-fv__title">香りに溺れ</div>
+            <div class="p-fv__title">時間を忘れる</div>
+            <div class="p-fv__title--sub">扉を開けた瞬間に広がる、焙煎の余韻</div>
+            <div class="p-fv__text">一滴一滴に込めた情熱を、五感で味わう至福のひととき。</div>
+            <div class="p-fv__text">こだわりのコーヒーと、心満たされる一皿を。</div>
+            <div class="p-fv__text">いつでも、最高の一杯をお楽しみいただけます。</div>
         </div>
 
         <div class="p-fv__scroll">
@@ -127,7 +127,7 @@
                                         <span>¥</span><?php echo esc_html($money); ?>
                                     <?php endif; ?>
                                 </div>
-                                <a href="<?php the_permalink(); ?>" class="p-popular-items__card-btn">詳細</a>
+                                <a href="<?php echo home_url('menu') ?>" class="p-popular-items__card-btn">詳細</a>
                             </div>
                         </div>
                     </div>
@@ -139,7 +139,7 @@
             <?php endif; ?>
         </div>
 
-        <a href="#" class="p-popular-items__all-button">全てのメニューを見る</a>
+        <a href="<?php echo home_url('menu') ?>" class="p-popular-items__all-button">全てのメニューを見る</a>
 
     </div>
 </section>
@@ -159,7 +159,7 @@
                     <div class="p-about__content-text">マスターロースターが時計と調和して作業し、いつご来店いただいても、すべての豆が最高の状態に達するよう心がけています。</div>
                 </div>
 
-                <a href="#" class="p-about__content-button">ギフトを見る</a>
+                <a href="<?php echo home_url('gift') ?>" class="p-about__content-button">ギフトを見る</a>
 
             </div>
 

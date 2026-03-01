@@ -78,7 +78,7 @@
                                     <?php endif; ?>
                                 </div>
                                 <button class="p-recommendation__card-cart-button">
-                                    カートに入れる
+                                   <img src="<?php echo get_template_directory_uri() ?>/img/purs-icon.svg" alt="">
                                 </button>
                             </div>
                         </div>
