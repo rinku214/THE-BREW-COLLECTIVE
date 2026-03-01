@@ -136,7 +136,7 @@
 
             <button class="p-menu-all-menus__category-button is-active" data-filter="all">すべて</button>
             <?php
-            $field_info = acf_get_field('roduct_type');
+            $field_info = acf_get_field('product_type');
 
             if ($field_info && isset($field_info['choices'])):
                 foreach ($field_info['choices'] as $value => $label): ?>
@@ -174,8 +174,8 @@
                     $money     = get_field('popular_money');
                     $tags      = get_the_tags();
 
-                    $current_kind_value = get_field('roduct_type');
-                    $kind_object = get_field_object('roduct_type');
+                    $current_kind_value = get_field('product_type');
+                    $kind_object = get_field_object('product_type');
                     $current_kind_label = ($kind_object && $current_kind_value) ? $kind_object['choices'][$current_kind_value] : '';
                     ?>
 

@@ -98,15 +98,15 @@
                     <?php
                     $img_url = get_the_post_thumbnail_url(get_the_ID(), 'full') ?: get_template_directory_uri() . '/img/no-image.png';
 
-                    $title_sub = get_field('gift-product-description');
-                    $money     = get_field('gift-money');
+                    $title_sub = get_field('gift_product_description');
+                    $money     = get_field('gift_money');
 
-                    $tag_1 = get_field('gift-product-tag');
-                    $tag_2 = get_field('gift-product-tag-2');
+                    $tag_1 = get_field('gift_product_tag');
+                    $tag_2 = get_field('gift_product_tag_2');
 
                     $gift_tags = array_filter([$tag_1, $tag_2]);
 
-                    $current_kind_label = get_field('gift-product-type');
+                    $current_kind_label = get_field('gift_product_type');
                     ?>
 
                     <div class="p-gift-all-menus__card" data-type="<?php echo esc_attr($current_kind_label); ?>">
