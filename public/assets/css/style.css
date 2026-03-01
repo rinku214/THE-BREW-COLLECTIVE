@@ -2190,6 +2190,53 @@ body {
 	width: 20px;
 }
 
+.floating-cart {
+	bottom: 20px;
+	opacity: 0;
+	pointer-events: none;
+	position: fixed;
+	right: 20px;
+	transform: translateY(20px);
+	transition: 0.3s;
+	z-index: 9999;
+}
+
+.floating-cart.is-show {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translateY(0);
+}
+
+.floating-cart__btn {
+	background: #2a1d1c;
+	border-radius: 17722700px;
+	box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.3);
+	padding: 21px;
+	position: relative;
+}
+
+.floating-cart__btn svg {
+	display: block;
+	height: 28px;
+	width: 28px;
+}
+
+.floating-cart__count {
+	background: #d4af37;
+	border-radius: 17722700px;
+	color: #2a1d1c;
+	font-size: 12px;
+	font-weight: 700;
+	height: 24px;
+	line-height: 16px;
+	padding: 4px 3.5px;
+	position: absolute;
+	right: -4px;
+	text-align: center;
+	top: 10px;
+	width: 24px;
+}
+
 @media (max-width: 1024px) {
 
 body {

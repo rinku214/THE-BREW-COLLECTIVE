@@ -204,7 +204,7 @@
                         $current_kind_label = ($kind_object && $current_kind_value) ? $kind_object['choices'][$current_kind_value] : '';
                         ?>
 
-                        <div class="p-order-contents__content-card js-card" data-type="<?php echo esc_attr(get_field('product_type')); ?>" data-genre="<?php echo esc_attr(get_field('product_genre')); ?>">
+                        <div class="p-order-contents__content-card js-card js-add-cart" data-type="<?php echo esc_attr(get_field('product_type')); ?>" data-genre="<?php echo esc_attr(get_field('product_genre')); ?>">
 
                             <div class="p-order-contents__content-card-img">
                                 <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">
@@ -252,6 +252,8 @@
 
             </div>
         </div>
+
+
 
     </div>
 </section>

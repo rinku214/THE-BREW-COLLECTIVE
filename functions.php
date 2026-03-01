@@ -30,6 +30,14 @@ function my_theme_scripts()
         filemtime(get_theme_file_path('/js/script.js')),
         true
     );
+
+    wp_enqueue_script(
+        'cart-js',
+        get_template_directory_uri() . '/js/cart.js',
+        array('jquery'),
+        filemtime(get_theme_file_path('/js/cart.js')),
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'my_theme_scripts');
 
@@ -50,18 +58,18 @@ function create_gift_post_type()
                 'all_items'     => 'ギフト一覧',
                 'search_items'  => 'ギフトを検索',
             ),
-            'public'        => true,  
-            'has_archive'   => true,  
-            'menu_position' => 5,     
-            'hierarchical'  => false, 
+            'public'        => true,
+            'has_archive'   => true,
+            'menu_position' => 5,
+            'hierarchical'  => false,
             'supports'      => array(
-                'title',      
-                'editor',     
-                'thumbnail',  
-                'excerpt',    
-                'custom-fields' 
+                'title',
+                'editor',
+                'thumbnail',
+                'excerpt',
+                'custom-fields'
             ),
-            'show_in_rest'  => true,  
+            'show_in_rest'  => true,
         )
     );
 

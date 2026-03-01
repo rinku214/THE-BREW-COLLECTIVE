@@ -49,7 +49,7 @@
                     $categories = get_the_category();
                     ?>
 
-                    <div class="p-recommendation__card">
+                    <div class="p-recommendation__card js-add-cart">
                         <div class="p-recommendation__card-image">
                             <div class="p-recommendation__card-tag">FEATURED</div>
                             <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">
@@ -179,7 +179,7 @@
                     $current_kind_label = ($kind_object && $current_kind_value) ? $kind_object['choices'][$current_kind_value] : '';
                     ?>
 
-                    <div class="p-menu-all-menus__card" data-type="<?php echo esc_attr($current_kind_value); ?>">
+                    <div class="p-menu-all-menus__card js-add-cart" data-type="<?php echo esc_attr($current_kind_value); ?>">
 
                         <div class="p-menu-all-menus__card-img">
                             <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">

@@ -109,7 +109,13 @@
                     $current_kind_label = get_field('gift_product_type');
                     ?>
 
-                    <div class="p-gift-all-menus__card" data-type="<?php echo esc_attr($current_kind_label); ?>">
+                    <div
+                        class="p-gift-all-menus__card js-card"
+                        data-gift="true"
+                        data-id="<?php echo get_the_ID(); ?>"
+                        data-name="<?php the_title(); ?>"
+                        data-price="<?php echo esc_attr($money); ?>"
+                        data-type="<?php echo esc_attr($current_kind_label); ?>">
 
                         <div class="p-gift-all-menus__card-img">
                             <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">
@@ -130,6 +136,7 @@
 
                         <div class="p-gift-all-menus__card-textbox JS-height-target">
                             <div class="p-gift-all-menus__card-title"><?php the_title(); ?></div>
+
                             <div class="p-gift-all-menus__card-text">
                                 <?php echo esc_html($title_sub); ?>
                             </div>
@@ -140,9 +147,11 @@
                                         <span>¥</span><?php echo esc_html($money); ?>
                                     <?php endif; ?>
                                 </div>
-                                <button class="p-gift-all-menus__card-cart-button">
+
+                                <button class="p-gift-all-menus__card-cart-button js-add-cart">
                                     カートに追加
                                 </button>
+
                             </div>
                         </div>
 
