@@ -21,8 +21,10 @@
 @use "p-order-fv";
 @use "p-order-contents";
 
-@use "p-floating-cart";
-
 @use "p-gift-modal";
 
-@use "order-modal__content";
+@use "p-order-modal__content";
+
+@use "p-section-title";
+
+@use "p-section-fv";

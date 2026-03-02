@@ -1,6 +1,6 @@
 @use "../../foundation/" as *;
 
-.order-modal {
+.p-order-modal {
   position: fixed;
   right: 32px;
   bottom: 32px;
@@ -232,7 +232,7 @@
       width: 100%;
       text-align: center;
 
-      &-confirmed {
+      &--confirmed {
         border-radius: 14px;
         background: #2a1d1c;
         box-shadow:
@@ -244,7 +244,7 @@
         line-height: 24px;
       }
 
-      &-cancel {
+      &--cancel {
         border-radius: 14px;
         border: 0.528px solid #e0dcd7;
         background: #fff;

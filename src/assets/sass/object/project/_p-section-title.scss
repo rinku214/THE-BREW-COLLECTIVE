@@ -1,0 +1,33 @@
+@use "../../foundation/" as *;
+
+.main-title {
+  color: $color-accent-sub;
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 90px;
+  font-family: $font-family-sub;
+  position: relative;
+  text-align: center;
+  align-items: center;
+
+  @include mq("sp") {
+    font-size: 32px;
+    line-height: 48px;
+  }
+
+  @include mq("tb") {
+    font-size: 32px;
+    line-height: 48px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -16px;
+    width: 95.996px;
+    height: 0.999px;
+    background: $color-sub;
+  }
+}

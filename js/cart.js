@@ -77,17 +77,17 @@ function renderCart() {
             : ""
         }
 
-        <div class="order-modal__content-bottom">
+        <div class="p-order-modal__content-bottom">
 
-          <div class="order-modal__content-number-of-products">
+          <div class="p-order-modal__content-number-of-products">
 
-            <button class="js-count-minus order-modal__content-number-of-products-minus">−</button>
+            <button class="js-count-minus p-order-modal__content-number-of-products-minus">−</button>
 
             <div>
               ${item.count}
             </div>
 
-            <button class="js-count-plus order-modal__content-number-of-products-puls">＋</button>
+            <button class="js-count-plus p-order-modal__content-number-of-products-puls">＋</button>
 
           </div>
 
@@ -388,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 const orderBtn = document.querySelector(
-  ".order-modal__content-button-confirmed",
+  ".p-order-modal__content-button--confirmed",
 );
 
 orderBtn?.addEventListener("click", () => {
