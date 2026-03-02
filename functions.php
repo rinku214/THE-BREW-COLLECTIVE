@@ -39,6 +39,14 @@ function my_theme_scripts()
         filemtime(get_theme_file_path('/js/cart.js')),
         true
     );
+
+    wp_enqueue_script(
+        'order-js',
+        get_template_directory_uri() . '/js/order.js',
+        array('jquery'),
+        filemtime(get_theme_file_path('/js/order.js')),
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'my_theme_scripts');
 
