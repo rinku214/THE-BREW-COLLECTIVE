@@ -31,6 +31,7 @@ function my_theme_scripts()
         true
     );
 
+    // cart-js の読み込み
     wp_enqueue_script(
         'cart-js',
         get_template_directory_uri() . '/js/cart.js',
