@@ -101,6 +101,43 @@
     font-weight: 600;
     line-height: 24px;
     letter-spacing: 0.4px;
+    position: relative;
+
+    &-number {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      color: #e8d5c4;
+      text-align: center;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      border-radius: 17722700px;
+      background: #4a3728;
+      padding: 2px;
+      justify-content: center;
+
+      @include mq("sp") {
+        display: none;
+      }
+
+      @include mq("tb") {
+        display: none;
+      }
+    }
+  }
+
+  .js-cart-badge {
+    display: none;
+    transition: display 0.3s ease;
+  }
+
+  .js-cart-badge.is-show {
+    display: flex;
   }
 }
 
@@ -109,10 +146,56 @@
 
   @include mq("sp") {
     display: block;
+    position: relative;
   }
 
   @include mq("tb") {
     display: block;
+    position: relative;
+  }
+
+  &-number {
+    display: none;
+
+    @include mq("sp") {
+      display: block;
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      z-index: 0;
+      color: #1a0f0a;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      border-radius: 17722700px;
+      background: #c8a882;
+      padding: 2px;
+      width: 20px;
+      height: 20px;
+    }
+
+    @include mq("tb") {
+      display: block;
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      z-index: 0;
+      color: #1a0f0a;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      border-radius: 17722700px;
+      background: #c8a882;
+      padding: 2px;
+      width: 20px;
+      height: 20px;
+    }
   }
 }
 

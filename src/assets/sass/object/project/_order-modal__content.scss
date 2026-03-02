@@ -8,6 +8,16 @@
   width: 32.15%;
   max-width: 400px;
   max-height: 775px;
+  min-width: 300px;
+
+  @media (max-width: 374px) {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 25px;
+  }
+
+  @include mq("sp") {
+  }
 
   opacity: 0;
   pointer-events: none;

@@ -39,7 +39,9 @@
                                 <rect width="15.9939" height="15.9939" fill="white" />
                             </clipPath>
                         </defs>
-                    </svg>今すぐ注文</a>
+                    </svg>今すぐ注文
+                    <span class="l-header__cart-number js-cart-badge">0</span>
+                </a>
 
             </nav>
 
@@ -47,6 +49,7 @@
                 <span class="l-header__line"></span>
                 <span class="l-header__line"></span>
                 <span class="l-header__line"></span>
+                <span class="l-header__lines-number js-cart-badge">0</span>
             </button>
 
         </div>

@@ -111,7 +111,7 @@ function renderCart() {
 ========================== */
 function updateCartCount() {
   const cartCountEl = document.querySelector(".js-cart-count");
-  const badge = document.querySelector(".js-cart-badge");
+  const badges = document.querySelectorAll(".js-cart-badge");
 
   let total = 0;
 
@@ -124,16 +124,17 @@ function updateCartCount() {
     cartCountEl.textContent = `${total}点の商品`;
   }
 
-  /* バッジ */
-  if (badge) {
-    badge.textContent = total;
-
+  /* ==========================
+  バッジ表示制御（複数対応）
+  ========================== */
+  badges.forEach((badge) => {
     if (total > 0) {
+      badge.textContent = total;
       badge.classList.add("is-show");
     } else {
       badge.classList.remove("is-show");
     }
-  }
+  });
 }
 
 /* ==========================
@@ -250,6 +251,29 @@ giftAddBtn?.addEventListener("click", () => {
 });
 
 /* ==========================
+ギフトカードモーダルキャンセル処理
+========================== */
+giftCancelBtn?.addEventListener("click", () => {
+  /* モーダル閉じる */
+  giftModal.classList.remove("is-open");
+
+  /* 入力リセット */
+  const textarea = document.querySelector(".js-gift-text");
+  if (textarea) textarea.value = "";
+
+  /* 状態リセット */
+  currentGiftCard = null;
+
+  /* 文字数表示リセット */
+  const limitText = document.querySelector(
+    ".gift-modal__message-character-limit",
+  );
+  if (limitText) {
+    limitText.textContent = "0/150文字";
+  }
+});
+
+/* ==========================
 カートモーダル開閉
 ========================== */
 const openCartBtn = document.querySelector(".js-cart-floating");
@@ -333,18 +357,23 @@ const cartClearBtn = document.querySelector(".js-cart-clear");
 
 if (cartClearBtn) {
   cartClearBtn.addEventListener("click", () => {
+    /* 確認ダイアログ */
+    const isDelete = confirm("カートの中身をすべて削除しますか？");
+
+    if (!isDelete) return;
+
     /* 配列を空 */
     cart = [];
+
+    saveCart(); // ←localStorageも更新
 
     /* UI更新 */
     renderCart();
     updateCartUI();
+    checkCartEmpty();
 
     /* モーダル閉じる */
-    const cartModal = document.querySelector(".js-cart-modal");
-    if (cartModal) {
-      cartModal.classList.remove("is-open");
-    }
+    cartModal?.classList.remove("is-open");
   });
 }
 
@@ -355,5 +384,25 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCart();
   updateCartUI();
   updateCartCount();
+  checkCartEmpty();
+});
+
+const orderBtn = document.querySelector(
+  ".order-modal__content-button-confirmed",
+);
+
+orderBtn?.addEventListener("click", () => {
+  if (cart.length === 0) return;
+
+  /* 注文ID生成 */
+  const orderId = Math.floor(Math.random() * 900000 + 100000);
+
+  alert(`ご注文ありがとうございました\n注文ID：${orderId}`);
+
+  /* カート初期化 */
+  cart = [];
+  saveCart();
+  renderCart();
+  updateCartUI();
   checkCartEmpty();
 });
