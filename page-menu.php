@@ -49,7 +49,20 @@
                     $categories = get_the_category();
                     ?>
 
-                    <div class="p-recommendation__card js-add-cart">
+                    <div class="p-recommendation__card js-add-cart js-card"
+                        data-type="<?php echo esc_attr($current_kind_value); ?>"
+                        data-id="<?php the_ID(); ?>"
+                        data-name="<?php the_title(); ?>"
+                        data-price="<?php echo esc_attr($money); ?>"
+                        data-category="
+                        <?php
+                        $kind = get_field_object('product_type');
+                        if ($kind && $kind['value']):
+                            echo esc_html($kind['choices'][$kind['value']]);
+                        endif;
+                        ?>">
+                        >
+
                         <div class="p-recommendation__card-image">
                             <div class="p-recommendation__card-tag">FEATURED</div>
                             <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">
@@ -58,7 +71,7 @@
                         <div class="p-recommendation__card-textbox">
                             <div class="p-recommendation__card-text-kinds">
                                 <?php
-                                $kind = get_field_object('roduct_type');
+                                $kind = get_field_object('product_type');
                                 if ($kind && $kind['value']):
                                     echo esc_html($kind['choices'][$kind['value']]);
                                 endif;
@@ -78,7 +91,7 @@
                                     <?php endif; ?>
                                 </div>
                                 <button class="p-recommendation__card-cart-button">
-                                   <img src="<?php echo get_template_directory_uri() ?>/img/purs-icon.svg" alt="">
+                                    <img src="<?php echo get_template_directory_uri() ?>/img/purs-icon.svg" alt="">
                                 </button>
                             </div>
                         </div>
@@ -179,7 +192,19 @@
                     $current_kind_label = ($kind_object && $current_kind_value) ? $kind_object['choices'][$current_kind_value] : '';
                     ?>
 
-                    <div class="p-menu-all-menus__card js-add-cart" data-type="<?php echo esc_attr($current_kind_value); ?>">
+                    <div
+                        class="p-menu-all-menus__card js-add-cart js-card"
+                        data-type="<?php echo esc_attr($current_kind_value); ?>"
+                        data-id="<?php the_ID(); ?>"
+                        data-name="<?php the_title(); ?>"
+                        data-price="<?php echo esc_attr($money); ?>"
+                        data-category="
+                        <?php
+                        $kind = get_field_object('product_type');
+                        if ($kind && $kind['value']):
+                            echo esc_html($kind['choices'][$kind['value']]);
+                        endif;
+                        ?>">
 
                         <div class="p-menu-all-menus__card-img">
                             <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">

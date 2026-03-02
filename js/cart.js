@@ -1,49 +1,215 @@
-//カート内に商品が追加時のみアイコンを出す
+/* ==========================
+cart状態
+========================== */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* ==========================
+cart状態保存関数
+========================== */
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+/* ==========================
+UI取得
+========================== */
 const floatingCart = document.querySelector(".js-cart-floating");
-const addButtons = document.querySelectorAll(".js-add-cart");
+const giftModal = document.querySelector(".js-gift-modal");
+const giftTitle = document.querySelector(".js-gift-title");
+const cartModal = document.querySelector(".js-cart-modal");
 
-addButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
+/* ==========================
+cartが空かチェック
+========================== */
+function checkCartEmpty() {
+  if (cart.length === 0) {
+    cartModal?.classList.remove("is-open");
+    floatingCart?.classList.remove("is-show");
+  }
+}
+
+/* ==========================
+フローティング表示制御
+========================== */
+function updateCartUI() {
+  if (!floatingCart) return;
+
+  const cartModal = document.querySelector(".js-cart-modal");
+  const isOpen = cartModal?.classList.contains("is-open");
+
+  if (cart.length > 0 && !isOpen) {
     floatingCart.classList.add("is-show");
-  });
-});
+  } else {
+    floatingCart.classList.remove("is-show");
+  }
+}
 
-//ギフトモーダルの出現時のタイトル取得
+/* ==========================
+カート描画
+========================== */
+function renderCart() {
+  const container = document.querySelector(".js-cart-items");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  cart.forEach((item) => {
+    container.insertAdjacentHTML(
+      "beforeend",
+      `
+      <div class="cart-item" data-id="${item.id}">
+        
+        <div class="order-modal__content-title">
+          ${item.name}
+        </div>
+
+        <div class="order-modal__content-category">
+          ${item.category || "NoCategory"}
+        </div>
+
+        ${
+          item.gift && item.message
+            ? `
+          <div class="cart-item__message">
+            "${item.message}"
+          </div>
+        `
+            : ""
+        }
+
+        <div class="order-modal__content-bottom">
+
+          <div class="order-modal__content-number-of-products">
+
+            <button class="js-count-minus order-modal__content-number-of-products-minus">−</button>
+
+            <div>
+              ${item.count}
+            </div>
+
+            <button class="js-count-plus order-modal__content-number-of-products-puls">＋</button>
+
+          </div>
+
+          <div>
+            ￥${item.price * item.count}
+          </div>
+
+        </div>
+
+      </div>
+      `,
+    );
+  });
+
+  updateCartTotal();
+  updateCartCount();
+}
+
+/* ==========================
+カート商品数更新
+========================== */
+function updateCartCount() {
+  const cartCountEl = document.querySelector(".js-cart-count");
+  const badge = document.querySelector(".js-cart-badge");
+
+  let total = 0;
+
+  cart.forEach((item) => {
+    total += item.count;
+  });
+
+  /* モーダル側 */
+  if (cartCountEl) {
+    cartCountEl.textContent = `${total}点の商品`;
+  }
+
+  /* バッジ */
+  if (badge) {
+    badge.textContent = total;
+
+    if (total > 0) {
+      badge.classList.add("is-show");
+    } else {
+      badge.classList.remove("is-show");
+    }
+  }
+}
+
+/* ==========================
+カート追加処理
+========================== */
+function addCart(item) {
+  const exist = cart.find((c) => c.id === item.id);
+
+  if (exist) {
+    exist.count++;
+  } else {
+    cart.push({
+      ...item,
+      count: 1,
+    });
+  }
+
+  updateCartUI();
+  renderCart();
+  saveCart();
+}
+
+/* ==========================
+ギフトモーダル
+========================== */
 let currentGiftCard = null;
 
-document.querySelectorAll(".js-add-cart").forEach((btn) => {
-  btn.addEventListener("click", function () {
-    const card = btn.closest(".js-card");
+function openGiftModal(card) {
+  currentGiftCard = card;
 
+  if (giftTitle) {
+    giftTitle.textContent = card.dataset.name;
+  }
+
+  giftModal?.classList.add("is-open");
+}
+
+/* ==========================
+カード追加ボタン
+========================== */
+document.querySelectorAll(".js-add-cart").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".js-card");
     if (!card) return;
 
     /* ギフト判定 */
     if (card.dataset.gift === "true") {
-      currentGiftCard = card;
-
-      const title = card.dataset.name;
-
-      document.querySelector(".js-gift-title").textContent = title;
-
-      document.querySelector(".js-gift-modal").classList.add("is-open");
-
+      openGiftModal(card);
       return;
     }
 
-    /* 通常商品 */
-    addCart(card);
+    const item = {
+      id: card.dataset.id,
+      name: card.dataset.name,
+      price: Number(card.dataset.price),
+      type: card.dataset.type,
+      category: card.dataset.category,
+      gift: false,
+    };
+
+    addCart(item);
   });
 });
 
-//ギフトモーダルテキストエリアの文字制限
+/* ==========================
+ギフト文字数カウント
+========================== */
 const giftTextarea = document.querySelector(".js-gift-text");
-const limitText = document.querySelector(".gift-modal__message-character-limit");
+const limitText = document.querySelector(
+  ".gift-modal__message-character-limit",
+);
 
 if (giftTextarea && limitText) {
   giftTextarea.addEventListener("input", () => {
     let length = giftTextarea.value.length;
 
-    /* 150文字制限 */
     if (length > 150) {
       giftTextarea.value = giftTextarea.value.slice(0, 150);
       length = 150;
@@ -52,3 +218,142 @@ if (giftTextarea && limitText) {
     limitText.textContent = `${length}/150文字`;
   });
 }
+
+/* ==========================
+ギフト → cart追加
+========================== */
+const giftAddBtn = document.querySelector(".js-gift-add");
+const giftCancelBtn = document.querySelector(".js-gift-cancel");
+
+const DEFAULT_GIFT_MESSAGE = "あなたにとってこの一年がいい年になりますように";
+
+giftAddBtn?.addEventListener("click", () => {
+  if (!currentGiftCard) return;
+
+  const textarea = document.querySelector(".js-gift-text");
+  const message = textarea.value.trim() || DEFAULT_GIFT_MESSAGE;
+
+  const item = {
+    id: currentGiftCard.dataset.id,
+    name: currentGiftCard.dataset.name,
+    price: Number(currentGiftCard.dataset.price),
+    type: currentGiftCard.dataset.type || "gift",
+    gift: true,
+    message: message,
+  };
+
+  addCart(item);
+
+  giftModal.classList.remove("is-open");
+  textarea.value = "";
+  currentGiftCard = null;
+});
+
+/* ==========================
+カートモーダル開閉
+========================== */
+const openCartBtn = document.querySelector(".js-cart-floating");
+const closeCartBtn = document.querySelector(".js-close-cart");
+
+openCartBtn?.addEventListener("click", () => {
+  cartModal.classList.add("is-open");
+
+  updateCartUI(); // ←追加
+});
+
+closeCartBtn?.addEventListener("click", () => {
+  cartModal.classList.remove("is-open");
+
+  updateCartUI(); // ←ここが超重要
+});
+
+/* ==========================
+カート内 + -
+========================== */
+document.querySelector(".js-cart-items")?.addEventListener("click", (e) => {
+  const itemEl = e.target.closest(".cart-item");
+  if (!itemEl) return;
+
+  const id = itemEl.dataset.id;
+  const item = cart.find((c) => c.id === id);
+  if (!item) return;
+
+  /* + */
+  if (e.target.closest(".js-count-plus")) {
+    item.count++;
+  }
+
+  /* - */
+  if (e.target.closest(".js-count-minus")) {
+    item.count--;
+
+    if (item.count <= 0) {
+      cart = cart.filter((c) => c.id !== id);
+    }
+  }
+
+  renderCart();
+  updateCartUI();
+  checkCartEmpty();
+  saveCart();
+});
+
+/* ==========================
+金額計算
+========================== */
+function updateCartTotal() {
+  const subtotalEl = document.querySelector(".js-cart-subtotal");
+  const taxEl = document.querySelector(".js-cart-tax");
+  const totalEl = document.querySelector(".js-cart-total");
+
+  if (!subtotalEl || !taxEl || !totalEl) return;
+
+  /* 小計 */
+  let subtotal = 0;
+
+  cart.forEach((item) => {
+    subtotal += item.price * item.count;
+  });
+
+  /* 税 */
+  const tax = Math.floor(subtotal * 0.1);
+
+  /* 合計 */
+  const total = subtotal + tax;
+
+  subtotalEl.textContent = `￥${subtotal.toLocaleString()}`;
+  taxEl.textContent = `￥${tax.toLocaleString()}`;
+  totalEl.textContent = `￥${total.toLocaleString()}`;
+}
+
+/* ==========================
+カート全削除
+========================== */
+const cartClearBtn = document.querySelector(".js-cart-clear");
+
+if (cartClearBtn) {
+  cartClearBtn.addEventListener("click", () => {
+    /* 配列を空 */
+    cart = [];
+
+    /* UI更新 */
+    renderCart();
+    updateCartUI();
+
+    /* モーダル閉じる */
+    const cartModal = document.querySelector(".js-cart-modal");
+    if (cartModal) {
+      cartModal.classList.remove("is-open");
+    }
+  });
+}
+
+/* ==========================
+初期表示（保存データ復元）
+========================== */
+document.addEventListener("DOMContentLoaded", () => {
+  renderCart();
+  updateCartUI();
+  updateCartCount();
+  checkCartEmpty();
+});

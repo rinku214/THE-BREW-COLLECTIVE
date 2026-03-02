@@ -115,7 +115,14 @@
                         data-id="<?php echo get_the_ID(); ?>"
                         data-name="<?php the_title(); ?>"
                         data-price="<?php echo esc_attr($money); ?>"
-                        data-type="<?php echo esc_attr($current_kind_label); ?>">
+                        data-type="<?php echo esc_attr($current_kind_label); ?>"
+                        data-category="
+                        <?php
+                        $kind = get_field_object('product_type');
+                        if ($kind && $kind['value']) {
+                            echo esc_attr($kind['choices'][$kind['value']]);
+                        }
+                        ?>">
 
                         <div class="p-gift-all-menus__card-img">
                             <img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title(); ?>の画像">

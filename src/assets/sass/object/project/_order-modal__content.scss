@@ -1,0 +1,268 @@
+@use "../../foundation/" as *;
+
+.order-modal {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 100;
+  width: 32.15%;
+  max-width: 400px;
+  max-height: 775px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+
+  &.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__inner {
+    box-shadow: 0 8px 40px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  &__head {
+    background: linear-gradient(180deg, #2a1d1c 0%, #3a2d2c 100%);
+    display: flex;
+    justify-content: space-between;
+    padding: 21px;
+    border-radius: 24px 24px 0 0;
+
+    &-cart {
+      display: flex;
+
+      svg {
+        width: 23.999px;
+        height: 23.999px;
+        flex-shrink: 0;
+      }
+    }
+
+    &--title {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    &-title {
+      color: #f5f5dc;
+
+      &-main {
+        font-family: $font-family-sub;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 28px;
+      }
+
+      &-sub {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 16px;
+      }
+    }
+  }
+
+  &-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__arrow {
+    width: 36px;
+    height: 36px;
+
+    svg {
+    }
+  }
+
+  &__x {
+    width: 36px;
+    height: 36px;
+
+    svg {
+      transform: rotate(45deg);
+      width: 35px;
+      height: 35px;
+    }
+  }
+
+  &__content {
+    background: #fff;
+    box-shadow: 0 8px 40px 0 rgba(0, 0, 0, 0.2);
+    padding: 24px;
+    border-radius: 0 0 24px 24px;
+
+    &-merchandise-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 400px;
+      overflow: scroll;
+    }
+
+    .cart-item {
+      border-radius: 14px;
+      background: #f5f5dc;
+      padding: 16px;
+    }
+
+    &-title {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &-category {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      margin-top: 4.5px;
+    }
+
+    &-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    &-number-of-products {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+
+      &-minus {
+        border-radius: 17722700px;
+        background: #fff;
+        box-shadow:
+          0 1px 3px 0 rgba(0, 0, 0, 0.1),
+          0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        width: 28px;
+        height: 28px;
+
+        svg {
+        }
+      }
+
+      &-puls {
+        border-radius: 17722700px;
+        background: #fff;
+        box-shadow:
+          0 1px 3px 0 rgba(0, 0, 0, 0.1),
+          0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        width: 28px;
+        height: 28px;
+
+        svg {
+        }
+      }
+    }
+
+    &-number {
+    }
+
+    &-money {
+      color: $color-accent;
+      font-family: $font-family-sub;
+      font-weight: 400;
+      line-height: 24px;
+    }
+
+    &-accounting {
+      margin-top: 24px;
+
+      &-lists {
+        border-top: 0.528px solid #e0dcd7;
+        padding-top: 24px;
+      }
+
+      &-list {
+        display: flex;
+        justify-content: space-between;
+        color: #2a1d1c;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        opacity: 0.6;
+      }
+
+      &-text {
+      }
+
+      &-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #e0dcd7;
+        padding-top: 8px;
+        margin-top: 8px;
+        font-weight: 400;
+        line-height: 24px;
+      }
+
+      &-totalmoney {
+        color: $color-accent;
+        font-family: $font-family-sub;
+        font-size: 24px;
+        line-height: 32px;
+      }
+    }
+
+    &-buttons {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    &-button {
+      padding: 12px 0;
+      width: 100%;
+      text-align: center;
+
+      &-confirmed {
+        border-radius: 14px;
+        background: #2a1d1c;
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        color: #f5f5dc;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+      }
+
+      &-cancel {
+        border-radius: 14px;
+        border: 0.528px solid #e0dcd7;
+        background: #fff;
+        color: #2a1d1c;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+      }
+    }
+  }
+}
+
+.cart-item__message {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 8px;
+  margin-top: 8px;
+  display: flex;
+  gap: 4px;
+
+  &::before {
+    content: "";
+    background-image: url("#{$img-path}/message-icon.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    width: 12px;
+    height: 12px;
+    display: block;
+  }
+}

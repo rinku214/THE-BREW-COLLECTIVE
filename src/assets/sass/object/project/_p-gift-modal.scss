@@ -1,5 +1,13 @@
 @use "../../foundation/" as *;
 
+.js-gift-modal {
+  display: none;
+}
+
+.js-gift-modal.is-open {
+  display: block;
+}
+
 .gift-modal {
   border-radius: 24px;
   background: #faf7f2;
