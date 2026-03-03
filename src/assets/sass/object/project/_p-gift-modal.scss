@@ -50,14 +50,23 @@
         font-size: 24px;
         font-weight: 500;
         line-height: 32px;
+
+        @include mq("sp") {
+          font-size: 22px;
+          line-height: 30px;
+        }
       }
 
       &-sub {
         color: #4a3728;
-        font-family: Inter;
         font-size: 14px;
         font-weight: 400;
         line-height: 20px;
+
+        @include mq("sp") {
+          font-size: 13px;
+          line-height: 18px;
+        }
       }
     }
   }
@@ -76,6 +85,11 @@
       font-size: 12px;
       font-weight: 400;
       line-height: 16px;
+
+      @include mq("sp") {
+        font-size: 10px;
+        line-height: 14px;
+      }
     }
 
     &-character-limit {
@@ -101,6 +115,10 @@
     color: rgba(44, 24, 16, 0.5);
     font-weight: 400;
     line-height: 24px;
+
+    @include mq("sp") {
+      font-size: 15px;
+    }
   }
 
   &__default-messages {
@@ -117,10 +135,21 @@
     font-weight: 400;
     line-height: 16px;
 
+    @include mq("sp") {
+      font-size: 11px;
+      line-height: 14px;
+    }
+
     &-text {
       font-family: $font-family-sub;
       font-weight: 400;
       line-height: 24px;
+
+      @include mq("sp") {
+        font-size: 9px;
+        line-height: 20px;
+        font-weight: 600;
+      }
     }
   }
 
@@ -129,6 +158,10 @@
     gap: 12px;
     align-items: center;
     justify-content: center;
+
+    @include mq("sp") {
+      font-size: 12px;
+    }
   }
 
   .js-gift-cancel {

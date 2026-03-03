@@ -7,11 +7,11 @@
         <div class="p-store-information-fv__content p-page-fv-dark__content">
 
             <div class="p-store-information-fv__title">
-                <div class="p-store-information-fv__title-main p-page-fv-dark__title-main">店舗情報</div>
+                <div class="p-store-information-fv__title-main p-page-fv-dark__title-main js-fade-up">店舗情報</div>
             </div>
         </div>
 
-        <div class="p-store-information-fv__text p-page-fv-dark__text">24時間、いつでもお待ちしております</div>
+        <div class="p-store-information-fv__text p-page-fv-dark__text js-fade-up">24時間、いつでもお待ちしております</div>
 
     </div>
 
@@ -21,7 +21,7 @@
 
     <div class="p-store-information__cards--inner inner">
 
-        <div class="p-store-information__card">
+        <div class="p-store-information__card js-fade-up">
             <div class="p-store-information__card-header">
                 <div class="p-store-information__icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +56,7 @@
             </div>
         </div>
 
-        <div class="p-store-information__card">
+        <div class="p-store-information__card js-fade-up">
             <div class="p-store-information__card-header p-store-information__card-header--opening-hours">
                 <div class="p-store-information__icon">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,7 +87,7 @@
             </div>
         </div>
 
-        <div class="p-store-information__card">
+        <div class="p-store-information__card js-fade-up">
             <div class="p-store-information__card-header p-store-information__card-header--opening-hours">
                 <div class="p-store-information__icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -124,7 +124,7 @@
             </div>
         </div>
 
-        <div class="p-store-information__card">
+        <div class="p-store-information__card js-fade-up">
             <div class="p-store-information__card-header">
                 <div class="p-store-information__icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -165,7 +165,7 @@
 
 <div class="p-store-information-map">
     <div class="p-store-information-map__inner inner">
-        <div class="p-store-information-map__title">アクセスマップ</div>
+        <div class="p-store-information-map__title js-fade-up">アクセスマップ</div>
 
         <div class="p-store-information-map__googleMap">
             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.8254544793112!2d139.76255968885494!3d35.6812996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bfbd89f700b%3A0x277c49ba34ed38!2z5p2x5Lqs6aeF!5e0!3m2!1sja!2sjp!4v1772195678342!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -176,12 +176,12 @@
 <div class="p-store-information-ambience">
     <div class="p-store-information-ambience__inner inner">
 
-        <div class="p-store-information-ambience__title">店舗の雰囲気</div>
+        <div class="p-store-information-ambience__title js-fade-up">店舗の雰囲気</div>
 
         <div class="p-store-information-ambience__images">
-            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image01.png" alt="店舗テラスの画像"></div>
-            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image02.png" alt="店内の画像"></div>
-            <div class="p-store-information-ambience__image"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image03.png" alt="店内の画像"></div>
+            <div class="p-store-information-ambience__image js-fade-up"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image01.png" alt="店舗テラスの画像"></div>
+            <div class="p-store-information-ambience__image js-fade-up"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image02.png" alt="店内の画像"></div>
+            <div class="p-store-information-ambience__image js-fade-up"><img src="<?php echo get_template_directory_uri() ?>/img/store-information-ambience-image03.png" alt="店内の画像"></div>
         </div>
 
     </div>

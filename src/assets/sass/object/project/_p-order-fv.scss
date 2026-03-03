@@ -27,7 +27,7 @@
   }
 
   &__title {
-    &-main {
+    &-main.p-page-fv-dark__title-main {
       font-size: 67px;
 
       @include mq("sp") {

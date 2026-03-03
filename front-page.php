@@ -1,6 +1,8 @@
 <?php get_header(); ?>
 
 <div class="p-fv">
+    <div class="p-fv__mask"></div>
+
     <div class="p-fv__inner inner">
 
         <div class="p-fv__texts">
@@ -21,15 +23,17 @@
             </div>
         </div>
     </div>
+
+
 </div>
 
 <section class="p-be-particular-about">
     <div class="p-be-particular-about__inner inner">
-        <h2 class="p-be-particular-about__title main-title">私たちのこだわり</h2>
+        <h2 class="p-be-particular-about__title main-title js-fade-up">私たちのこだわり</h2>
 
         <div class="p-be-particular-about__cards">
 
-            <div class="p-be-particular-about__card">
+            <div class="p-be-particular-about__card js-fade-up">
                 <div class="p-be-particular-about__card-img">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M19.9965 36.6602C29.1996 36.6602 36.6602 29.1996 36.6602 19.9965C36.6602 10.7934 29.1996 3.33276 19.9965 3.33276C10.7934 3.33276 3.33276 10.7934 3.33276 19.9965C3.33276 29.1996 10.7934 36.6602 19.9965 36.6602Z" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
@@ -40,7 +44,7 @@
                 <div class="p-be-particular-about__card-text">朝も夜も、いつでも新鮮なコーヒーをお届けします</div>
             </div>
 
-            <div class="p-be-particular-about__card">
+            <div class="p-be-particular-about__card js-fade-up">
                 <div class="p-be-particular-about__card-img">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M16.6637 3.33276V6.6655" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
@@ -54,7 +58,7 @@
                 <div class="p-be-particular-about__card-text">店内で毎日焙煎する新鮮な豆を使用</div>
             </div>
 
-            <div class="p-be-particular-about__card">
+            <div class="p-be-particular-about__card js-fade-up">
                 <div class="p-be-particular-about__card-img">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M25.7904 21.4795L28.3149 35.687C28.3432 35.8543 28.3197 36.0262 28.2476 36.1798C28.1756 36.3334 28.0583 36.4613 27.9115 36.5465C27.7648 36.6316 27.5955 36.6699 27.4264 36.6563C27.2573 36.6427 27.0964 36.5777 26.9652 36.4702L20.9996 31.9926C20.7116 31.7775 20.3617 31.6612 20.0022 31.6612C19.6427 31.6612 19.2929 31.7775 19.0049 31.9926L13.0293 36.4685C12.8982 36.5759 12.7375 36.6407 12.5685 36.6544C12.3996 36.668 12.2306 36.6298 12.0839 36.5449C11.9373 36.46 11.82 36.3324 11.7477 36.1791C11.6755 36.0258 11.6517 35.8541 11.6795 35.687L14.2024 21.4795" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
@@ -66,7 +70,7 @@
                 <div class="p-be-particular-about__card-text">世界中から選び抜いたスペシャルティコーヒー</div>
             </div>
 
-            <div class="p-be-particular-about__card">
+            <div class="p-be-particular-about__card js-fade-up">
                 <div class="p-be-particular-about__card-img">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M31.6611 23.3292C34.1439 20.8963 36.6602 17.9802 36.6602 14.1642C36.6602 11.7335 35.6946 9.4023 33.9758 7.68352C32.257 5.96475 29.9258 4.99915 27.4951 4.99915C24.5623 4.99915 22.496 5.83233 19.9965 8.33189C17.4969 5.83233 15.4306 4.99915 12.4978 4.99915C10.0671 4.99915 7.73592 5.96475 6.01714 7.68352C4.29836 9.4023 3.33276 11.7335 3.33276 14.1642C3.33276 17.9968 5.83232 20.913 8.33187 23.3292L19.9965 34.9938L31.6611 23.3292Z" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
@@ -83,8 +87,8 @@
 
 <section class="p-popular-items">
     <div class="p-popular-items__inner inner">
-        <h2 class="p-popular-items__title main-title">人気商品</h2>
-        <h3 class="p-popular-items__title-sub">多くのお客様に愛されている定番メニュー</h3>
+        <h2 class="p-popular-items__title main-title js-fade-up">人気商品</h2>
+        <h3 class="p-popular-items__title-sub js-fade-up">多くのお客様に愛されている定番メニュー</h3>
 
         <div class="p-popular-items__cards">
             <?php
@@ -109,7 +113,7 @@
                     $money     = get_field('popular_money');
                     ?>
 
-                    <div class="p-popular-items__card">
+                    <div class="p-popular-items__card js-fade-up">
                         <div class="p-popular-items__card-img">
                             <img src="<?php echo esc_url($img_url); ?>" alt="人気商品画像">
                         </div>
@@ -150,7 +154,7 @@
 
         <div class="p-about__contents">
 
-            <div class="p-about__content">
+            <div class="p-about__content js-fade-left">
                 <h2 class="p-about__content-title">時を超えて</h2>
                 <h2 class="p-about__content-title">受け継がれる味</h2>
 
@@ -163,7 +167,7 @@
 
             </div>
 
-            <div class="p-about__image">
+            <div class="p-about__image js-fade-right">
                 <img src="<?php echo get_template_directory_uri(); ?>/img/milk-image.jpg" alt="ミルクを注ぐ画像">
             </div>
 

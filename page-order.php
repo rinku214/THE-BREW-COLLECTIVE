@@ -6,7 +6,7 @@
 
         <div class="p-order-fv__content p-page-fv-dark__content">
 
-            <div class="p-order-fv__img">
+            <div class="p-order-fv__img js-fade-up">
                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M16.6637 3.33276V6.6655" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M23.3292 3.33276V6.6655" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
@@ -15,11 +15,11 @@
                 </svg>
             </div>
 
-            <div class="p-order-fv__title">
+            <div class="p-order-fv__title js-fade-up">
                 <div class="p-order-fv__title-main p-page-fv-dark__title-main">オンライン注文</div>
             </div>
 
-            <div class="p-order-fv__img">
+            <div class="p-order-fv__img js-fade-up">
                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M16.6637 3.33276V6.6655" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M23.3292 3.33276V6.6655" stroke="#C8A882" stroke-width="3.33274" stroke-linecap="round" stroke-linejoin="round" />
@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <div class="p-order-fv__text p-page-fv-dark__text">お好きな商品を選んでカートに追加してください。セット注文で15%OFF！</div>
+        <div class="p-order-fv__text p-page-fv-dark__text js-fade-up">お好きな商品を選んでカートに追加してください。セット注文で15%OFF！</div>
 
     </div>
 
@@ -56,11 +56,6 @@
                 </div>
 
                 <?php
-                /*
-        ----------------------------
-        投稿を1回だけ取得
-        ----------------------------
-        */
                 $args = array(
                     'post_type' => 'post',
                     'posts_per_page' => -1,
@@ -68,11 +63,6 @@
 
                 $query = new WP_Query($args);
 
-                /*
-        ----------------------------
-        投稿ID保存
-        ----------------------------
-        */
                 $all_post_ids = [];
 
                 if ($query->have_posts()) :
@@ -83,12 +73,6 @@
 
                 wp_reset_postdata();
 
-
-                /*
-        ----------------------------
-        ACF choices取得（安全版）
-        ----------------------------
-        */
                 $types = [];
 
                 if (!empty($all_post_ids)) {
@@ -99,12 +83,6 @@
                     }
                 }
 
-
-                /*
-        ----------------------------
-        type → genre の構造作成
-        ----------------------------
-        */
                 $data = [];
 
                 if (!empty($all_post_ids)) {
@@ -175,7 +153,7 @@
                 <?php
                 $all_posts_query = new WP_Query(array(
                     'post_type'      => 'post',
-                    'posts_per_page' => 15,
+                    'posts_per_page' => -1,
                 ));
 
                 $all_posts = $all_posts_query->posts;
@@ -205,7 +183,7 @@
                         ?>
 
                         <div
-                            class="p-order-contents__content-card js-card js-add-cart"
+                            class="p-order-contents__content-card js-card js-add-cart js-fade-up"
                             data-type="<?php echo esc_attr(get_field('product_type')); ?>"
                             data-genre="<?php echo esc_attr(get_field('product_genre')); ?>"
                             data-id="<?php the_ID(); ?>"
@@ -250,7 +228,10 @@
                                         <?php endif; ?>
                                     </div>
                                     <button class="p-order-contents__content-card-cart-button">
-                                        <img src="<?php echo esc_url(get_template_directory_uri() . '/img/purs-icon.svg'); ?>">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3.33203 7.99695H12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M7.99707 3.33203V12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
                                     </button>
                                 </div>
                             </div>
@@ -264,6 +245,13 @@
                 <?php endif; ?>
 
             </div>
+
+            <div class="p-order-contents__more-button" id="js-more-btn-container">
+                <button id="js-more-btn" class="p-order-contents__more-button-text">
+                    もっと見る (<span id="js-remaining-count"></span>)
+                </button>
+            </div>
+
         </div>
 
 

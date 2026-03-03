@@ -115,6 +115,11 @@
       text-align: left;
       position: relative;
       display: flex;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: $color-accent-sub;
+      }
 
       &--svg {
         position: absolute;
@@ -209,6 +214,14 @@
       display: flex;
       flex-direction: column;
 
+      &:hover {
+        .p-order-contents__content-card-img {
+          img {
+            transform: scale(1.1);
+          }
+        }
+      }
+
       @include mq("sp") {
         max-width: 327px;
       }
@@ -219,12 +232,15 @@
 
       &-img {
         position: relative;
+        border-radius: 16px 16px 0 0;
+        overflow: hidden;
 
         img {
           max-height: 192px;
           height: 100%;
           width: 100%;
           border-radius: 16px 16px 0 0;
+          transition: all 0.3s ease;
         }
       }
 
@@ -319,12 +335,51 @@
           0 10px 15px -3px rgba(0, 0, 0, 0.1),
           0 4px 6px -4px rgba(0, 0, 0, 0.1);
         padding: 8px;
+        transition: all 0.3s ease;
+        width: 44px;
+        height: 44px;
+        justify-content: center;
 
-        img {
+        &:hover {
+          background: $color-sub;
+
+          svg {
+            stroke: $color-text;
+          }
+        }
+
+        svg {
           width: 20px;
           height: 20px;
+          stroke: #f5f5dc;
+          transition: all 0.3s ease;
         }
       }
     }
   }
+}
+
+.p-order-contents__more-button {
+  display: none;
+  text-align: center;
+  margin-top: 40px;
+
+  &-text {
+    background: $color-accent-sub;
+    border: 0.5px solid rgba(74, 55, 40, 0.5);
+    border-radius: 40px;
+    padding: 15px 40px;
+    transition: all 0.3s ease;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 20px;
+
+    &:hover {
+      background: $color-brown-sub;
+      color: $color-accent-sub;
+    }
+  }
+}
+
+.js-remaining-count {
 }

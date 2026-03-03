@@ -31,13 +31,14 @@
       }
     }
 
-    &-main {
+    &-main.p-page-fv-light__title-main {
       @include mq("tb") {
         font-size: 67px;
       }
 
       @include mq("sp") {
         font-size: 30px;
+        line-height: 47px;
       }
     }
   }

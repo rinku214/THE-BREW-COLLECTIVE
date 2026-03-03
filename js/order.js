@@ -1,103 +1,130 @@
-// 注文ページ内絞り込み機能
+// オンライン注文 カテゴリー 絞り込み機能 +表示件数ボタン機能
 
-const contentArea = document.querySelector(".p-order-contents__content-cards");
+document.addEventListener("DOMContentLoaded", function () {
+  const cards = Array.from(
+    document.querySelectorAll(".p-order-contents__content-card"),
+  );
+  const sidebar = document.querySelector(
+    ".p-order-contents__sidebar-categories",
+  );
 
-/* --------------------------
-active解除
--------------------------- */
-function resetActive() {
-  document
-    .querySelectorAll(".js-filter-genre, .js-filter-type, .js-filter-all")
-    .forEach((btn) => {
-      btn.classList.remove("is-active");
-    });
-}
+  const btnMore = document.getElementById("js-more-btn");
+  const btnContainer = document.getElementById("js-more-btn-container");
+  const remainingText = document.getElementById("js-remaining-count");
 
-/* ==========================
-親（type）
-========================== */
-document.querySelectorAll(".js-filter-type").forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    const type = e.currentTarget.dataset.type;
+  if (!sidebar) return;
 
-    resetActive();
-    e.currentTarget.classList.add("is-active");
+  const perPage = 15;
+  let currentDisplayCount = perPage;
 
-    contentArea.classList.add("is-filtered");
+  // --- 表示更新用の共通関数 ---
+  function updateDisplay() {
+    // まず全てのカードを一旦非表示にする
+    cards.forEach((card) => (card.style.display = "none"));
 
-    document.querySelectorAll(".js-card").forEach((card) => {
-      if (card.dataset.type === type) {
+    // 絞り込み条件に一致している（data-is-match="true"）カードだけを抽出
+    const matchedCards = cards.filter(
+      (card) => card.getAttribute("data-is-match") === "true",
+    );
+
+    // 一致したカードのうち、現在の表示制限（currentDisplayCount）までの分を表示
+    matchedCards.forEach((card, index) => {
+      if (index < currentDisplayCount) {
         card.style.display = "";
-      } else {
-        card.style.display = "none";
       }
     });
-  });
-});
 
-/* ==========================
-子（genre）
-========================== */
-document.querySelectorAll(".js-filter-genre").forEach((btn) => {
-  btn.addEventListener("click", (e) => {
+    // 残り件数の計算とボタン表示
+    const remaining = matchedCards.length - currentDisplayCount;
+    if (btnContainer && remainingText) {
+      if (remaining > 0) {
+        btnContainer.style.display = "block";
+        remainingText.textContent = `残り${remaining}件`;
+      } else {
+        btnContainer.style.display = "none";
+      }
+    }
+  }
+
+  // --- サイドバー（絞り込み）クリックイベント ---
+  sidebar.addEventListener("click", function (e) {
+    const target = e.target.closest("button");
+    if (!target) return;
+
+    e.preventDefault();
     e.stopPropagation();
 
-    const type = e.currentTarget.dataset.type;
-    const genre = e.currentTarget.dataset.genre;
+    const type = target.getAttribute("data-type");
+    const genre = target.getAttribute("data-genre");
 
-    const parentBtn = e.currentTarget
-      .closest(".p-order-contents__sidebar-accordion")
-      .querySelector(".js-filter-type");
+    // 絞り込み条件が変わるたびに表示件数を15件にリセット
+    currentDisplayCount = perPage;
 
-    resetActive();
+    // アクティブクラスの切り替え
+    sidebar
+      .querySelectorAll(".is-active")
+      .forEach((el) => el.classList.remove("is-active"));
+    target.classList.add("is-active");
 
-    e.currentTarget.classList.add("is-active");
-    parentBtn.classList.add("is-active");
+    // --- 絞り込みロジック（data-is-match を書き換える） ---
+    if (target.classList.contains("js-filter-all")) {
+      // すべて表示
+      jQuery(".p-order-contents__sidebar-accordion").removeClass("is-open");
+      jQuery(".p-order-contents__sidebar-accordion-body").slideUp(300);
 
-    contentArea.classList.add("is-filtered");
+      cards.forEach((card) => card.setAttribute("data-is-match", "true"));
+    } else if (target.classList.contains("js-filter-type")) {
+      // 親カテゴリー絞り込み
+      const $parent = jQuery(target).closest(
+        ".p-order-contents__sidebar-accordion",
+      );
+      const $body = $parent.find(".p-order-contents__sidebar-accordion-body");
+      const isAlreadyOpen = $parent.hasClass("is-open");
 
-    document.querySelectorAll(".js-card").forEach((card) => {
-      if (card.dataset.type === type && card.dataset.genre === genre) {
-        card.style.display = "";
-      } else {
-        card.style.display = "none";
+      jQuery(".p-order-contents__sidebar-accordion")
+        .not($parent)
+        .removeClass("is-open");
+      jQuery(".p-order-contents__sidebar-accordion-body")
+        .not($body)
+        .slideUp(300);
+
+      if (!isAlreadyOpen) {
+        $parent.addClass("is-open");
+        $body.slideDown(300);
       }
+
+      cards.forEach((card) => {
+        const match = card.getAttribute("data-type") === type;
+        card.setAttribute("data-is-match", match ? "true" : "false");
+      });
+    } else if (target.classList.contains("js-filter-genre")) {
+      // 子ジャンル絞り込み
+      cards.forEach((card) => {
+        const cType = card.getAttribute("data-type");
+        const cGenre = card.getAttribute("data-genre");
+        const match = cType === type && cGenre === genre;
+        card.setAttribute("data-is-match", match ? "true" : "false");
+      });
+    }
+
+    // 最後に表示を更新
+    updateDisplay();
+
+    // ドロワー閉じる
+    jQuery("#js-l-header__nav-drawer, #js-l-header__lines").removeClass(
+      "is-checked",
+    );
+  });
+
+  // --- もっと見るボタンのクリック ---
+  if (btnMore) {
+    btnMore.addEventListener("click", () => {
+      currentDisplayCount += perPage;
+      updateDisplay();
     });
-  });
-});
+  }
 
-/* ==========================
-すべて
-========================== */
-const filterAllBtn = document.querySelector(".js-filter-all");
-
-if (filterAllBtn) {
-  filterAllBtn.addEventListener("click", (e) => {
-    resetActive();
-    e.currentTarget.classList.add("is-active");
-
-    contentArea.classList.remove("is-filtered");
-
-    document.querySelectorAll(".js-card").forEach((card) => {
-      card.style.display = "";
-    });
-  });
-}
-
-/* ==========================
-アコーディオン
-========================== */
-jQuery(function ($) {
-  $(".js-accordion-toggle").on("click", function () {
-    const $body = $(this).next();
-
-    $(".js-accordion-toggle").not(this).removeClass("is-open");
-    $(".p-order-contents__sidebar-accordion-body")
-      .not($body)
-      .stop(true, true)
-      .slideUp(250);
-
-    $(this).toggleClass("is-open");
-    $body.stop(true, true).slideToggle(250);
-  });
+  // 初期実行：最初は全件を対象に15件表示
+  cards.forEach((card) => card.setAttribute("data-is-match", "true"));
+  updateDisplay();
 });

@@ -7,11 +7,11 @@
 
             <div class="p-menu-fv__title p-page-fv-light__title">
 
-                <div class="p-menu-fv__title-main p-page-fv-light__title-main">メニュー</div>
+                <div class="p-menu-fv__title-main p-page-fv-light__title-main js-fade-up">メニュー</div>
 
             </div>
 
-            <div class="p-menu-fv__text p-page-fv-light__text">こだわりの自家焙煎コーヒーと、厳選されたペストリーをお楽しみください</div>
+            <div class="p-menu-fv__text p-page-fv-light__text js-fade-up">こだわりの自家焙煎コーヒーと、厳選されたペストリーをお楽しみください</div>
         </div>
 
     </div>
@@ -21,8 +21,8 @@
     <div class="p-recommendation__inner inner">
 
         <div class="p-recommendation__title">
-            <div class="p-recommendation__title-main">おすすめ</div>
-            <div class="p-recommendation__title-sub">FEATURED SELECTIONS</div>
+            <div class="p-recommendation__title-main js-fade-up">おすすめ</div>
+            <div class="p-recommendation__title-sub js-fade-up">FEATURED SELECTIONS</div>
         </div>
 
         <div class="p-recommendation__cards">
@@ -49,7 +49,7 @@
                     $categories = get_the_category();
                     ?>
 
-                    <div class="p-recommendation__card js-add-cart js-card"
+                    <div class="p-recommendation__card js-add-cart js-card js-fade-up"
                         data-type="<?php echo esc_attr($current_kind_value); ?>"
                         data-id="<?php the_ID(); ?>"
                         data-name="<?php the_title(); ?>"
@@ -61,7 +61,6 @@
                             echo esc_html($kind['choices'][$kind['value']]);
                         endif;
                         ?>">
-                        >
 
                         <div class="p-recommendation__card-image">
                             <div class="p-recommendation__card-tag">FEATURED</div>
@@ -91,7 +90,10 @@
                                     <?php endif; ?>
                                 </div>
                                 <button class="p-recommendation__card-cart-button">
-                                    <img src="<?php echo get_template_directory_uri() ?>/img/purs-icon.svg" alt="">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3.33203 7.99695H12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M7.99707 3.33203V12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
                                 </button>
                             </div>
                         </div>
@@ -193,7 +195,7 @@
                     ?>
 
                     <div
-                        class="p-menu-all-menus__card js-add-cart js-card"
+                        class="p-menu-all-menus__card js-add-cart js-card js-fade-up"
                         data-type="<?php echo esc_attr($current_kind_value); ?>"
                         data-id="<?php the_ID(); ?>"
                         data-name="<?php the_title(); ?>"
@@ -233,7 +235,10 @@
                                     <?php endif; ?>
                                 </div>
                                 <button class="p-menu-all-menus__card-cart-button">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/img/purs-icon.svg" alt="カートに入れる">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3.33203 7.99695H12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M7.99707 3.33203V12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
                                 </button>
                             </div>
                         </div>

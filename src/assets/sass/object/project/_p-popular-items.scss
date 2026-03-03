@@ -52,14 +52,44 @@
     margin-left: auto;
     margin-right: auto;
 
+    &:hover {
+      .p-popular-items__card-img {
+        position: relative;
+
+        &::before {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          right: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(
+            0deg,
+            rgba(26, 15, 10, 0.8) 0%,
+            rgba(0, 0, 0, 0) 100%
+          );
+          z-index: 10;
+        }
+
+        img {
+          transform: scale(1.1);
+        }
+      }
+    }
+
     &-img {
       display: flex;
+      overflow: hidden;
+      border-radius: 16px 16px 0 0;
 
       img {
         flex-shrink: 0;
         align-self: stretch;
         border-radius: 16px 16px 0 0;
         width: 100%;
+        transition: all 0.3s ease;
+        max-height: 262px;
+        height: 100%;
       }
     }
 
@@ -92,7 +122,7 @@
         line-height: 22.75px;
         white-space: nowrap;
         width: 100%;
-        overflow: hidden; 
+        overflow: hidden;
         text-overflow: ellipsis;
 
         @include mq("sp") {
@@ -133,6 +163,11 @@
       box-shadow:
         0 10px 15px -3px rgba(0, 0, 0, 0.1),
         0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: $color-accent-sub;
+      }
 
       @include mq("sp") {
         font-size: 12px;
@@ -157,5 +192,11 @@
     letter-spacing: 0.4px;
     margin-left: auto;
     margin-right: auto;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: scale(1.1);
+      background: $color-accent-sub;
+    }
   }
 }

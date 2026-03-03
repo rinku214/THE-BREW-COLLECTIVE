@@ -1,23 +1,98 @@
 @use "../../foundation/" as *;
 
+body.is-loaded .p-fv__inner {
+  animation: fvText 1.4s ease forwards;
+}
+
+@keyframes fvText {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(6px);
+  }
+
+  60% {
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+body.is-loaded .p-fv__title--sub::before {
+  animation: lineGrow 0.8s ease forwards;
+  animation-delay: 0.6s;
+}
+
 .p-fv {
   background-image: url("#{$img-path}/coffee-beans.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
 
+  position: relative;
+
   @include mq("sp") {
     background-image: url("#{$img-path}/coffee-beans-sp.png");
+  }
+
+  &__mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 250%;
+      aspect-ratio: 1 / 1;
+      background: rgba(211, 211, 211, 0.05);
+      border-radius: 50%;
+      animation: coffeeSpread 5.5s ease forwards;
+    }
   }
 
   &__inner {
     text-align: center;
     padding-top: 160px;
     padding-bottom: 37px;
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(6px);
+    animation-delay: 1.1s;
+    animation: fvText 1.4s ease forwards;
+
+    z-index: 5;
+    position: relative;
 
     @include mq("sp") {
       padding-top: 216px;
       padding-bottom: 20px;
+    }
+  }
+
+  @keyframes coffeeSpread {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 1;
+    }
+    60% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.1);
+      opacity: 0;
     }
   }
 
@@ -59,12 +134,21 @@
       &::before {
         content: "";
         position: absolute;
-        width: 95.996px;
-        height: 0.999px;
+        width: 0px;
+        height: 1px;
         background: $color-sub;
         left: 50%;
         transform: translateX(-50%);
         bottom: -32px;
+
+        @keyframes lineGrow {
+          from {
+            width: 0;
+          }
+          to {
+            width: 96px;
+          }
+        }
       }
     }
   }
@@ -109,5 +193,21 @@
 
     &--icon {
     }
+  }
+}
+
+.p-fv__scroll {
+  animation: scrollFloat 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }

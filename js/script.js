@@ -21,28 +21,63 @@ jQuery(function ($) {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  const buttons = document.querySelectorAll(
+  const categoryButtons = document.querySelectorAll(
     ".p-menu-all-menus__category-button",
   );
   const cards = document.querySelectorAll(".p-menu-all-menus__card");
 
-  buttons.forEach((button) => {
+  categoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const filter = button.getAttribute("data-filter");
-
-      buttons.forEach((btn) => btn.classList.remove("is-active"));
+      // 1. アクティブなボタンのクラスを切り替え
+      categoryButtons.forEach((btn) => btn.classList.remove("is-active"));
       button.classList.add("is-active");
 
+      // 2. フィルター値を取得
+      const filterValue = button.getAttribute("data-filter");
+
+      // 3. カードの表示・非表示を切り替え
       cards.forEach((card) => {
         const cardType = card.getAttribute("data-type");
-        // all または 一致する場合に表示
-        if (filter === "all" || filter === cardType) {
-          card.style.display = ""; // デフォルト(flex等)に戻す
+
+        if (filterValue === "all" || filterValue === cardType) {
+          // 表示（ふわっと出すためにopacityなどを使う場合はクラス制御がおすすめ）
+          card.style.display = "";
+          // アニメーションを入れるなら：card.classList.add('is-show');
         } else {
+          // 非表示
           card.style.display = "none";
+          // アニメーションを入れるなら：card.classList.remove('is-show');
         }
       });
     });
   });
 });
 
+const cards = document.querySelectorAll(
+  ".js-fade-up",
+  ".js-fade-left",
+  ".js-fade-right",
+);
+
+const targets = document.querySelectorAll(
+  ".js-fade-up, .js-fade-left, .js-fade-right",
+);
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-show");
+      }
+    });
+  },
+  {
+    threshold: 0.2,
+  },
+);
+
+targets.forEach((el) => observer.observe(el));
+
+window.addEventListener("load", () => {
+  document.body.classList.add("is-loaded");
+});

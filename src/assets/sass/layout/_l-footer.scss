@@ -71,11 +71,23 @@
       border-radius: 17722700px;
       background: rgba(200, 168, 130, 0.2);
       padding: 10px;
+      transition: background 0.3s ease;
 
-      img {
-        width: 19.996px;
-        height: 19.996px;
+      &:hover {
+        background: $color-sub;
+
+        svg {
+          stroke: $color-text;
+        }
+      }
+
+      svg {
+        width: 20;
+        height: 20px;
         flex-shrink: 0;
+        color: $color-sub;
+        stroke: $color-sub;
+        transition: stroke 0.3s ease;
       }
     }
   }
@@ -113,6 +125,10 @@
       font-size: 14px;
       font-weight: 400;
       line-height: 20px;
+
+      &:hover {
+        color: #fff7f0;
+      }
     }
   }
 

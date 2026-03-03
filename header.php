@@ -20,11 +20,21 @@
 
             <nav class="l-header__nav">
                 <ul class="l-header__nav-list">
-                    <li class="l-header__nav-item"><a href="<?php echo home_url(); ?>">ホーム</a></li>
-                    <li class="l-header__nav-item"><a href="<?php echo home_url('menu'); ?>">メニュー</a></li>
-                    <li class="l-header__nav-item"><a href="<?php echo home_url('gift'); ?>">ギフト</a></li>
-                    <li class="l-header__nav-item"><a href="<?php echo home_url('store-information'); ?>">店舗情報</a></li>
-                    <li class="l-header__nav-item l-header__nav-item--cta"><a href="<?php echo home_url('order'); ?>">オンライン注文</a></li>
+                    <li class="l-header__nav-item <?php if (is_front_page()) echo 'is-active'; ?>">
+                        <a href="<?php echo home_url(); ?>">ホーム</a>
+                    </li>
+                    <li class="l-header__nav-item <?php if (is_page('menu')) echo 'is-active'; ?>">
+                        <a href="<?php echo home_url('menu'); ?>">メニュー</a>
+                    </li>
+                    <li class="l-header__nav-item <?php if (is_page('gift')) echo 'is-active'; ?>">
+                        <a href="<?php echo home_url('gift'); ?>">ギフト</a>
+                    </li>
+                    <li class="l-header__nav-item <?php if (is_page('store-information')) echo 'is-active'; ?>">
+                        <a href="<?php echo home_url('store-information'); ?>">店舗情報</a>
+                    </li>
+                    <li class="l-header__nav-item l-header__nav-item--cta <?php if (is_page('order')) echo 'is-active'; ?>">
+                        <a href="<?php echo home_url('order'); ?>">オンライン注文</a>
+                    </li>
                 </ul>
 
                 <a href="<?php echo home_url('order'); ?>" class="l-header__cart">
@@ -66,11 +76,21 @@
 
         </div>
         <ul class="l-header__nav-drawer--list">
-            <li><a class="l-header__nav-item" href="<?php echo home_url(); ?>">ホーム</a></li>
-            <li><a class="l-header__nav-item" href="<?php echo home_url('menu'); ?>">メニュー</a></li>
-            <li><a class="l-header__nav-item" href="<?php echo home_url('gift'); ?>">ギフト</a></li>
-            <li><a class="l-header__nav-item" href="<?php echo home_url('store-information'); ?>">店舗情報</a></li>
-            <li><a class="l-header__nav-item l-header__nav-item--cta--sp" href="<?php echo home_url('order'); ?>">オンライン注文</a></li>
+            <li>
+                <a class="l-header__nav-item <?php if (is_front_page()) echo 'is-active'; ?>" href="<?php echo home_url(); ?>">ホーム</a>
+            </li>
+            <li>
+                <a class="l-header__nav-item <?php if (is_page('menu')) echo 'is-active'; ?>" href="<?php echo home_url('menu'); ?>">メニュー</a>
+            </li>
+            <li>
+                <a class="l-header__nav-item <?php if (is_page('gift')) echo 'is-active'; ?>" href="<?php echo home_url('gift'); ?>">ギフト</a>
+            </li>
+            <li>
+                <a class="l-header__nav-item <?php if (is_page('store-information')) echo 'is-active'; ?>" href="<?php echo home_url('store-information'); ?>">店舗情報</a>
+            </li>
+            <li>
+                <a class="l-header__nav-item l-header__nav-item--cta <?php if (is_page('order')) echo 'is-active'; ?>" href="<?php echo home_url('order'); ?>">オンライン注文</a>
+            </li>
         </ul>
         <a href="<?php echo home_url('order'); ?>" class="l-header__cart--sp">
             <div class="l-header__cart--sp-div">

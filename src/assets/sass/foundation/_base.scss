@@ -8,6 +8,7 @@ html {
 html,
 body {
   height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -32,3 +33,37 @@ body {
   }
 }
 
+.js-fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.6s;
+}
+
+.js-fade-up.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 左から */
+.js-fade-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: 0.7s ease;
+}
+
+.js-fade-left.is-show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 右から */
+.js-fade-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: 0.7s ease;
+}
+
+.js-fade-right.is-show {
+  opacity: 1;
+  transform: translateX(0);
+}
