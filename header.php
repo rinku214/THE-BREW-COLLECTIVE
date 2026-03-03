@@ -198,6 +198,12 @@
                             <div class="js-cart-tax">￥0</div>
                         </div>
 
+                        <div class="p-order-modal__price-row p-order-modal__content-accounting-list">
+
+                            <span>セット割引 (10%OFF)</span>
+                            <span class="js-cart-discount">￥0</span>
+                        </div>
+
                     </div>
 
                     <div class="p-order-modal__content-accounting-total">
@@ -230,7 +236,7 @@
         <div class="p-gift-modal__inner">
 
             <div class="p-gift-modal__title">
-                <div class="gift-modal__title-img">
+                <div class="p-gift-modal__title-img">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path d="M7.9 20C9.80858 20.9791 12.0041 21.2443 14.0909 20.7478C16.1777 20.2514 18.0186 19.0259 19.2818 17.2922C20.545 15.5586 21.1474 13.4308 20.9806 11.2922C20.8137 9.15366 19.8886 7.14502 18.3718 5.62824C16.855 4.11146 14.8464 3.1863 12.7078 3.01946C10.5693 2.85263 8.44147 3.45509 6.70782 4.71829C4.97417 5.98149 3.74869 7.82236 3.25222 9.90916C2.75575 11.996 3.02094 14.1915 4 16.1L2 22L7.9 20Z" stroke="#1A0F0A" stroke-width="1.99992" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>

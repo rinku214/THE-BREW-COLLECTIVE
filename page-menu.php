@@ -55,12 +55,12 @@
                         data-name="<?php the_title(); ?>"
                         data-price="<?php echo esc_attr($money); ?>"
                         data-category="
-                        <?php
-                        $kind = get_field_object('product_type');
-                        if ($kind && $kind['value']):
-                            echo esc_html($kind['choices'][$kind['value']]);
+                        <?php $kind = get_field_object('product_type');
+                        if ($kind && $kind['value']): echo esc_html($kind['choices'][$kind['value']]);
                         endif;
-                        ?>">
+                        ?>"
+
+                        data-category="<?php echo esc_attr(get_field('product_type')); ?>">
 
                         <div class="p-recommendation__card-image">
                             <div class="p-recommendation__card-tag">FEATURED</div>
@@ -128,7 +128,7 @@
             <div class="p-menu-discount__content">
 
                 <div class="p-menu-discount__content-texts">
-                    <div class="p-menu-discount__content-off">15% OFF</div>
+                    <div class="p-menu-discount__content-off">10% OFF</div>
                     <div class="p-menu-discount__content-off-text">食べ物 + 飲み物で自動適用</div>
                 </div>
 

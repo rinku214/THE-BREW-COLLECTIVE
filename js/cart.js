@@ -48,6 +48,29 @@ function updateCartUI() {
 }
 
 /* ==========================
+カート追加処理（メッセージが違えば別物として扱う）
+========================== */
+function addCart(item) {
+  // IDとメッセージの両方をチェックして既存商品を特定
+  const exist = cart.find(
+    (c) => c.id === item.id && (c.message || "") === (item.message || ""),
+  );
+
+  if (exist) {
+    exist.count++;
+  } else {
+    cart.push({
+      ...item,
+      count: 1,
+    });
+  }
+
+  updateCartUI();
+  renderCart();
+  saveCart();
+}
+
+/* ==========================
 カート描画
 ========================== */
 function renderCart() {
@@ -57,20 +80,19 @@ function renderCart() {
   container.innerHTML = "";
 
   cart.forEach((item) => {
+    const categoryHTML = item.category
+      ? `<div class="p-order-modal__content-category">${item.category}</div>`
+      : "";
+
     container.insertAdjacentHTML(
       "beforeend",
       `
-      <div class="cart-item" data-id="${item.id}">
-
-        <div class="order-modal__content-title">
+      <div class="cart-item" data-id="${item.id}" data-message="${item.message || ""}">
+        <div class="p-order-modal__content-title">
           ${item.name}
         </div>
 
-        <div class="order-modal__content-category">
-          ${item.category || "NoCategory"}
-        </div>
-
-        ${
+        ${categoryHTML}  ${
           item.gift && item.message
             ? `
           <div class="cart-item__message">
@@ -81,25 +103,15 @@ function renderCart() {
         }
 
         <div class="p-order-modal__content-bottom">
-
           <div class="p-order-modal__content-number-of-products">
-
             <button class="js-count-minus p-order-modal__content-number-of-products-minus">−</button>
-
-            <div>
-              ${item.count}
-            </div>
-
+            <div>${item.count}</div>
             <button class="js-count-plus p-order-modal__content-number-of-products-puls">＋</button>
-
           </div>
-
           <div>
-            ￥${item.price * item.count}
+            ￥${(item.price * item.count).toLocaleString()}
           </div>
-
         </div>
-
       </div>
       `,
     );
@@ -144,7 +156,10 @@ function updateCartCount() {
 カート追加処理
 ========================== */
 function addCart(item) {
-  const exist = cart.find((c) => c.id === item.id);
+  // IDとメッセージの両方が一致するものを探す
+  const exist = cart.find(
+    (c) => c.id === item.id && c.message === item.message,
+  );
 
   if (exist) {
     exist.count++;
@@ -186,7 +201,6 @@ document.querySelectorAll(".js-add-cart").forEach((btn) => {
     const card = btn.closest(".js-card");
     if (!card) return;
 
-    /* ギフト判定 */
     if (card.dataset.gift === "true") {
       openGiftModal(card);
       return;
@@ -199,6 +213,7 @@ document.querySelectorAll(".js-add-cart").forEach((btn) => {
       type: card.dataset.type,
       category: card.dataset.category,
       gift: false,
+      message: "", // ← 通常商品には空のメッセージを設定
     };
 
     addCart(item);
@@ -246,6 +261,7 @@ giftAddBtn?.addEventListener("click", () => {
     name: currentGiftCard.dataset.name,
     price: Number(currentGiftCard.dataset.price),
     type: currentGiftCard.dataset.type || "gift",
+    category: currentGiftCard.dataset.category,
     gift: true,
     message: message,
   };
@@ -321,27 +337,25 @@ closeCartBtn?.addEventListener("click", () => {
 });
 
 /* ==========================
-カート内 + -
+カート内 ＋ － （判定を厳密に）
 ========================== */
 document.querySelector(".js-cart-items")?.addEventListener("click", (e) => {
   const itemEl = e.target.closest(".cart-item");
   if (!itemEl) return;
 
   const id = itemEl.dataset.id;
-  const item = cart.find((c) => c.id === id);
+  const msg = itemEl.dataset.message || ""; // data属性から直接メッセージを取得
+
+  // IDとメッセージが一致する要素を探す
+  const item = cart.find((c) => c.id === id && (c.message || "") === msg);
   if (!item) return;
 
-  /* + */
   if (e.target.closest(".js-count-plus")) {
     item.count++;
-  }
-
-  /* - */
-  if (e.target.closest(".js-count-minus")) {
+  } else if (e.target.closest(".js-count-minus")) {
     item.count--;
-
     if (item.count <= 0) {
-      cart = cart.filter((c) => c.id !== id);
+      cart = cart.filter((c) => !(c.id === id && (c.message || "") === msg));
     }
   }
 
@@ -352,30 +366,59 @@ document.querySelector(".js-cart-items")?.addEventListener("click", (e) => {
 });
 
 /* ==========================
-金額計算
+金額計算（セット割引対応・表示制御修正版）
 ========================== */
 function updateCartTotal() {
   const subtotalEl = document.querySelector(".js-cart-subtotal");
   const taxEl = document.querySelector(".js-cart-tax");
+  const discountEl = document.querySelector(".js-cart-discount");
   const totalEl = document.querySelector(".js-cart-total");
 
   if (!subtotalEl || !taxEl || !totalEl) return;
 
-  /* 小計 */
+  // 割引行そのものを特定（js-cart-discountの親要素）
+  const discountRow = discountEl.closest(
+    ".p-order-modal__content-accounting-list",
+  );
+
   let subtotal = 0;
+  let hasFood = false;
+  let hasDrink = false;
 
   cart.forEach((item) => {
     subtotal += item.price * item.count;
+
+    // カテゴリー判定（空白を消して小文字で比較）
+    const category = (item.category || "").trim().toLowerCase();
+    if (category === "food" || category === "食べ物") hasFood = true;
+    if (category === "drink" || category === "飲み物") hasDrink = true;
   });
 
-  /* 税 */
   const tax = Math.floor(subtotal * 0.1);
+  let total = subtotal + tax;
 
-  /* 合計 */
-  const total = subtotal + tax;
+  /* 割引計算 */
+  let discount = 0;
+  if (hasFood && hasDrink) {
+    discount = Math.floor(total * 0.10); //割引率
+    total -= discount;
+  }
 
+  /* --- 表示の更新 --- */
   subtotalEl.textContent = `￥${subtotal.toLocaleString()}`;
   taxEl.textContent = `￥${tax.toLocaleString()}`;
+
+  if (discountRow) {
+    if (discount > 0) {
+      // 割引がある時だけ flex で表示し、金額を入れる
+      discountRow.style.display = "flex";
+      discountEl.textContent = `-￥${discount.toLocaleString()}`;
+    } else {
+      // 割引がない時は非表示にする
+      discountRow.style.display = "none";
+    }
+  }
+
   totalEl.textContent = `￥${total.toLocaleString()}`;
 }
 
