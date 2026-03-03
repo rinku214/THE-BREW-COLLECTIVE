@@ -11,12 +11,15 @@
   min-width: 300px;
 
   @media (max-width: 374px) {
-    right: 50%;
-    transform: translateX(50%);
-    bottom: 25px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
   @include mq("sp") {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
   opacity: 0;
@@ -110,12 +113,21 @@
       gap: 12px;
       max-height: 400px;
       overflow: scroll;
+
+      @include mq("sp") {
+        max-height: 100px;
+      }
+
+      @include mq("tb") {
+        max-height: 200px;
+      }
     }
 
     .cart-item {
       border-radius: 14px;
       background: #f5f5dc;
       padding: 16px;
+      overflow-wrap: anywhere;
     }
 
     &-title {
@@ -270,7 +282,7 @@
     background-image: url("#{$img-path}/message-icon.svg");
     background-repeat: no-repeat;
     background-position: center center;
-    background-size: cover;
+    background-size: contain;
     width: 12px;
     height: 12px;
     display: block;

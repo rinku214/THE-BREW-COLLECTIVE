@@ -55,7 +55,7 @@
                 <div class="footer__site-nav-title">ナビゲーション</div>
                 <ul class="footer__site-nav-lists">
                     <li class="footer__site-nav-list"><a href="<?php echo home_url('menu'); ?>">メニュー</a></li>
-                    <li class="footer__site-nav-list"><a href="<?php echo home_url('gift'); ?>">ギフト</a></li>
+                    <li class="footer__site-nav-list"><a href="<?php echo home_url('gift_page'); ?>">ギフト</a></li>
                     <li class="footer__site-nav-list"><a href="<?php echo home_url('store-information'); ?>">店舗情報</a></li>
                     <li class="footer__site-nav-list"><a href="<?php echo home_url('order'); ?>">オンライン注文</a></li>
                 </ul>

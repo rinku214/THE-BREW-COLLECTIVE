@@ -18,6 +18,9 @@ const giftModal = document.querySelector(".js-gift-modal");
 const giftTitle = document.querySelector(".js-gift-title");
 const cartModal = document.querySelector(".js-cart-modal");
 
+const body = document.querySelector("body");
+const html = document.querySelector("html");
+
 /* ==========================
 cartが空かチェック
 ========================== */
@@ -58,7 +61,7 @@ function renderCart() {
       "beforeend",
       `
       <div class="cart-item" data-id="${item.id}">
-        
+
         <div class="order-modal__content-title">
           ${item.name}
         </div>
@@ -169,6 +172,9 @@ function openGiftModal(card) {
     giftTitle.textContent = card.dataset.name;
   }
 
+  body?.classList.add("is-open");
+  html?.classList.add("is-open");
+
   giftModal?.classList.add("is-open");
 }
 
@@ -204,13 +210,14 @@ document.querySelectorAll(".js-add-cart").forEach((btn) => {
 ========================== */
 const giftTextarea = document.querySelector(".js-gift-text");
 const limitText = document.querySelector(
-  ".gift-modal__message-character-limit",
+  ".p-gift-modal__message-character-limit",
 );
 
 if (giftTextarea && limitText) {
   giftTextarea.addEventListener("input", () => {
     let length = giftTextarea.value.length;
 
+    // 150文字を超えたら切り捨て
     if (length > 150) {
       giftTextarea.value = giftTextarea.value.slice(0, 150);
       length = 150;
@@ -245,9 +252,27 @@ giftAddBtn?.addEventListener("click", () => {
 
   addCart(item);
 
+  body.classList.remove("is-open");
+  html.classList.remove("is-open");
+
   giftModal.classList.remove("is-open");
   textarea.value = "";
   currentGiftCard = null;
+});
+
+/* ==========================
+背景（bodyの擬似要素）をクリックして閉じる
+========================== */
+body?.addEventListener("click", (e) => {
+  // もしモーダルが開いていないなら何もしない
+  if (!body.classList.contains("is-open")) return;
+
+  // クリックされたターゲットが body かどうかを判定
+  // (モーダルの中身をクリックした場合は e.target が別の要素になるため)
+  if (e.target === body) {
+    // キャンセルボタンと同じ処理を実行
+    giftCancelBtn?.click();
+  }
 });
 
 /* ==========================
@@ -255,6 +280,10 @@ giftAddBtn?.addEventListener("click", () => {
 ========================== */
 giftCancelBtn?.addEventListener("click", () => {
   /* モーダル閉じる */
+
+  body.classList.remove("is-open");
+  html.classList.remove("is-open");
+
   giftModal.classList.remove("is-open");
 
   /* 入力リセット */

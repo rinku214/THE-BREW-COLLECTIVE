@@ -26,8 +26,8 @@
                     <li class="l-header__nav-item <?php if (is_page('menu')) echo 'is-active'; ?>">
                         <a href="<?php echo home_url('menu'); ?>">メニュー</a>
                     </li>
-                    <li class="l-header__nav-item <?php if (is_page('gift')) echo 'is-active'; ?>">
-                        <a href="<?php echo home_url('gift'); ?>">ギフト</a>
+                    <li class="l-header__nav-item <?php if (is_page('gift_page')) echo 'is-active'; ?>">
+                        <a href="<?php echo home_url('gift_page'); ?>">ギフト</a>
                     </li>
                     <li class="l-header__nav-item <?php if (is_page('store-information')) echo 'is-active'; ?>">
                         <a href="<?php echo home_url('store-information'); ?>">店舗情報</a>
@@ -83,7 +83,7 @@
                 <a class="l-header__nav-item <?php if (is_page('menu')) echo 'is-active'; ?>" href="<?php echo home_url('menu'); ?>">メニュー</a>
             </li>
             <li>
-                <a class="l-header__nav-item <?php if (is_page('gift')) echo 'is-active'; ?>" href="<?php echo home_url('gift'); ?>">ギフト</a>
+                <a class="l-header__nav-item <?php if (is_page('gift_page')) echo 'is-active'; ?>" href="<?php echo home_url('gift_page'); ?>">ギフト</a>
             </li>
             <li>
                 <a class="l-header__nav-item <?php if (is_page('store-information')) echo 'is-active'; ?>" href="<?php echo home_url('store-information'); ?>">店舗情報</a>
@@ -91,23 +91,25 @@
             <li>
                 <a class="l-header__nav-item l-header__nav-item--cta <?php if (is_page('order')) echo 'is-active'; ?>" href="<?php echo home_url('order'); ?>">オンライン注文</a>
             </li>
+
+            <a href="<?php echo home_url('order'); ?>" class="l-header__cart--sp">
+                <div class="l-header__cart--sp-div">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_1_232)">
+                            <path d="M5.33121 14.661C5.69925 14.661 5.99762 14.3627 5.99762 13.9946C5.99762 13.6266 5.69925 13.3282 5.33121 13.3282C4.96316 13.3282 4.66479 13.6266 4.66479 13.9946C4.66479 14.3627 4.96316 14.661 5.33121 14.661Z" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12.6618 14.661C13.0298 14.661 13.3282 14.3627 13.3282 13.9946C13.3282 13.6266 13.0298 13.3282 12.6618 13.3282C12.2937 13.3282 11.9954 13.6266 11.9954 13.9946C11.9954 14.3627 12.2937 14.661 12.6618 14.661Z" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M1.36621 1.36615H2.69903L4.47168 9.64297C4.53671 9.94609 4.70537 10.2171 4.94864 10.4092C5.19191 10.6014 5.49456 10.7028 5.80451 10.6959H12.322C12.6253 10.6954 12.9194 10.5915 13.1557 10.4012C13.392 10.211 13.5563 9.94587 13.6215 9.64963L14.7211 4.6982H3.41209" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_1_232">
+                                <rect width="15.9939" height="15.9939" fill="white" />
+                            </clipPath>
+                        </defs>
+                    </svg>今すぐ注文
+                </div>
+            </a>
+
         </ul>
-        <a href="<?php echo home_url('order'); ?>" class="l-header__cart--sp">
-            <div class="l-header__cart--sp-div">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g clip-path="url(#clip0_1_232)">
-                        <path d="M5.33121 14.661C5.69925 14.661 5.99762 14.3627 5.99762 13.9946C5.99762 13.6266 5.69925 13.3282 5.33121 13.3282C4.96316 13.3282 4.66479 13.6266 4.66479 13.9946C4.66479 14.3627 4.96316 14.661 5.33121 14.661Z" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M12.6618 14.661C13.0298 14.661 13.3282 14.3627 13.3282 13.9946C13.3282 13.6266 13.0298 13.3282 12.6618 13.3282C12.2937 13.3282 11.9954 13.6266 11.9954 13.9946C11.9954 14.3627 12.2937 14.661 12.6618 14.661Z" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M1.36621 1.36615H2.69903L4.47168 9.64297C4.53671 9.94609 4.70537 10.2171 4.94864 10.4092C5.19191 10.6014 5.49456 10.7028 5.80451 10.6959H12.322C12.6253 10.6954 12.9194 10.5915 13.1557 10.4012C13.392 10.211 13.5563 9.94587 13.6215 9.64963L14.7211 4.6982H3.41209" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
-                    </g>
-                    <defs>
-                        <clipPath id="clip0_1_232">
-                            <rect width="15.9939" height="15.9939" fill="white" />
-                        </clipPath>
-                    </defs>
-                </svg>今すぐ注文
-            </div>
-        </a>
     </nav>
 
     <!-- 購入アイコン -->

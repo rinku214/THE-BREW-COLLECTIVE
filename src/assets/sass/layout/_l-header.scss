@@ -362,16 +362,12 @@
 }
 
 .l-header__cart--sp {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  margin-top: 20px;
   padding: 24px 0;
   border-top: 0.528px solid rgba(200, 168, 130, 0.2);
 }
 
 .l-header__cart--sp-div {
-  margin-inline: 24px;
   padding: 15px 0;
   display: flex;
   justify-content: center;

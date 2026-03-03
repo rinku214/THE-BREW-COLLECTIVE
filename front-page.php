@@ -163,7 +163,7 @@
                     <div class="p-about__content-text">マスターロースターが時計と調和して作業し、いつご来店いただいても、すべての豆が最高の状態に達するよう心がけています。</div>
                 </div>
 
-                <a href="<?php echo home_url('gift') ?>" class="p-about__content-button">ギフトを見る</a>
+                <a href="<?php echo home_url('gift_page') ?>" class="p-about__content-button">ギフトを見る</a>
 
             </div>
 

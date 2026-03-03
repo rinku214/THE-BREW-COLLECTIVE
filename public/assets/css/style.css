@@ -86,8 +86,18 @@ html {
 
 html,
 body {
-	height: 100%;
 	overflow-x: hidden;
+	width: 100%;
+}
+
+html.is-checked,
+body.is-checked {
+	overflow: hidden;
+}
+
+html.is-open,
+body.is-open {
+	overflow: hidden;
 }
 
 body {
@@ -96,12 +106,35 @@ body {
 	min-height: 100vh;
 }
 
+body.is-checked::before {
+	background: rgba(26, 15, 10, 0.95);
+	content: "";
+	height: 100vh;
+	left: 0;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	z-index: 1;
+}
+
+body.is-open::before {
+	background: rgba(26, 15, 10, 0.8);
+	content: "";
+	height: 100vh;
+	left: 0;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	z-index: 1;
+}
+
 body {
 	color: #2c1810;
 	font-family: "Inter";
 	font-size: 16px;
 	font-weight: 500;
-	margin-top: 100px;
+	margin: 0;
+	padding-top: 100px;
 }
 
 .js-fade-up {
@@ -382,11 +415,8 @@ body {
 
 .l-header__cart--sp {
 	border-top: 0.528px solid rgba(200, 168, 130, 0.2);
-	bottom: 0;
-	left: 0;
+	margin-top: 20px;
 	padding: 24px 0;
-	position: fixed;
-	right: 0;
 }
 
 .l-header__cart--sp-div {
@@ -401,7 +431,6 @@ body {
 	justify-content: center;
 	letter-spacing: 0.4px;
 	line-height: 24px;
-	margin-inline: 24px;
 	padding: 15px 0;
 }
 
@@ -2746,6 +2775,7 @@ body.is-loaded .p-fv__title--sub::before {
 .p-order-modal__content .cart-item {
 	background: #f5f5dc;
 	border-radius: 14px;
+	overflow-wrap: anywhere;
 	padding: 16px;
 }
 
@@ -2881,7 +2911,7 @@ body.is-loaded .p-fv__title--sub::before {
 	background-image: url("../../../img/message-icon.svg");
 	background-position: center center;
 	background-repeat: no-repeat;
-	background-size: cover;
+	background-size: contain;
 	content: "";
 	display: block;
 	height: 12px;
@@ -2997,7 +3027,7 @@ body.is-loaded .p-fv__title--sub::before {
 @media (max-width: 1024px) {
 
 body {
-	margin-top: 60px;
+	padding-top: 60px;
 }
 
 .l-header {
@@ -3173,6 +3203,10 @@ body {
 	max-width: 327px;
 }
 
+.p-order-modal__content-merchandise-box {
+	max-height: 200px;
+}
+
 .main-title {
 	font-size: 32px;
 	line-height: 48px;
@@ -3187,7 +3221,7 @@ body {
 @media (max-width: 768px) {
 
 body {
-	margin-top: 60px;
+	padding-top: 60px;
 }
 
 .l-header {
@@ -3694,6 +3728,16 @@ body {
 	font-size: 12px;
 }
 
+.p-order-modal {
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.p-order-modal__content-merchandise-box {
+	max-height: 100px;
+}
+
 .main-title {
 	font-size: 32px;
 	line-height: 48px;
@@ -3767,9 +3811,9 @@ body {
 }
 
 .p-order-modal {
-	bottom: 25px;
-	right: 50%;
-	transform: translateX(50%);
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
 }
 
 }

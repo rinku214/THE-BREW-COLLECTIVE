@@ -1,22 +1,40 @@
 jQuery(function ($) {
-  const openBtn = $("#js-l-header__lines"); // ヘッダーのボタン
-  const closeBtn = $("#js-l-header__close"); // ドロワー内の×ボタン
-  const drawer = $("#js-l-header__nav-drawer"); // ドロワー本体
+  const openBtn = $("#js-l-header__lines");
+  const closeBtn = $("#js-l-header__close");
+  const drawer = $("#js-l-header__nav-drawer");
+  const body = $("body");
+  const html = $("html");
 
-  // 開く処理
+  // --- 開く処理 ---
   openBtn.on("click", function (e) {
     e.preventDefault();
+    html.addClass("is-checked");
+    body.addClass("is-checked");
     drawer.addClass("is-checked");
-    // ヘッダーのボタンもアニメーションさせたいならクラスを付ける
     $(this).addClass("is-checked");
   });
 
-  // 閉じる処理
+  // --- 閉じる処理 (共通関数化) ---
+  function closeDrawer() {
+    html.removeClass("is-checked");
+    body.removeClass("is-checked");
+    drawer.removeClass("is-checked");
+    openBtn.removeClass("is-checked");
+  }
+
+  // ×ボタンで閉じる
   closeBtn.on("click", function (e) {
     e.preventDefault();
-    drawer.removeClass("is-checked");
-    // ヘッダー側のボタンの状態も元に戻す
-    openBtn.removeClass("is-checked");
+    closeDrawer();
+  });
+
+  // --- 背景クリックで閉じる処理を追加 ---
+  body.on("click", function (e) {
+    if (!body.hasClass("is-checked")) return;
+
+    if ($(e.target).is(body)) {
+      closeDrawer();
+    }
   });
 });
 
@@ -28,19 +46,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
   categoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      // 1. アクティブなボタンのクラスを切り替え
+      // アクティブなボタンのクラスを切り替え
       categoryButtons.forEach((btn) => btn.classList.remove("is-active"));
       button.classList.add("is-active");
 
-      // 2. フィルター値を取得
+      // フィルター値を取得
       const filterValue = button.getAttribute("data-filter");
 
-      // 3. カードの表示・非表示を切り替え
+      // カードの表示・非表示を切り替え
       cards.forEach((card) => {
         const cardType = card.getAttribute("data-type");
 
         if (filterValue === "all" || filterValue === cardType) {
-          // 表示（ふわっと出すためにopacityなどを使う場合はクラス制御がおすすめ）
+          // 表示
           card.style.display = "";
           // アニメーションを入れるなら：card.classList.add('is-show');
         } else {
