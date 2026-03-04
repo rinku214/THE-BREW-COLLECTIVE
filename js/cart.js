@@ -194,26 +194,33 @@ function openGiftModal(card) {
 }
 
 /* ==========================
-カード追加ボタン
+カード追加ボタン（特定のボタンクリックのみ反応）
 ========================== */
 document.querySelectorAll(".js-add-cart").forEach((btn) => {
-  btn.addEventListener("click", () => {
+  btn.addEventListener("click", (e) => {
+    // ボタンクリックが親要素（カード全体）のイベントを発火させないようにする
+    e.stopPropagation();
+
+    // クリックされたボタンから一番近い「カード本体(.js-card)」を探してデータを取得
     const card = btn.closest(".js-card");
     if (!card) return;
 
+    // ギフトカード（カスタム投稿 gift など）の判定
     if (card.dataset.gift === "true") {
       openGiftModal(card);
       return;
     }
 
+    // 通常商品のデータを生成
     const item = {
       id: card.dataset.id,
       name: card.dataset.name,
       price: Number(card.dataset.price),
       type: card.dataset.type,
-      category: card.dataset.category,
+      // .trim() を追加して、PHP側で発生しがちな余計な空白を除去する
+      category: (card.dataset.category || "").trim(),
       gift: false,
-      message: "", // ← 通常商品には空のメッセージを設定
+      message: "",
     };
 
     addCart(item);
@@ -400,7 +407,7 @@ function updateCartTotal() {
   /* 割引計算 */
   let discount = 0;
   if (hasFood && hasDrink) {
-    discount = Math.floor(total * 0.10); //割引率
+    discount = Math.floor(total * 0.1); //割引率
     total -= discount;
   }
 
@@ -450,31 +457,23 @@ if (cartClearBtn) {
 }
 
 /* ==========================
-初期表示（保存データ復元）
-========================== */
-document.addEventListener("DOMContentLoaded", () => {
-  renderCart();
-  updateCartUI();
-  updateCartCount();
-  checkCartEmpty();
-});
+注文確定ボタン（複数対応版）
+========================= */
+document.querySelectorAll(".js-cart-order-button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    // カートが空の場合は何もしない
+    if (cart.length === 0) return;
 
-const orderBtn = document.querySelector(
-  ".p-order-modal__content-button--confirmed",
-);
+    /* 注文ID生成 */
+    const orderId = Math.floor(Math.random() * 900000 + 100000);
 
-orderBtn?.addEventListener("click", () => {
-  if (cart.length === 0) return;
+    alert(`ご注文ありがとうございました\n注文ID：${orderId}`);
 
-  /* 注文ID生成 */
-  const orderId = Math.floor(Math.random() * 900000 + 100000);
-
-  alert(`ご注文ありがとうございました\n注文ID：${orderId}`);
-
-  /* カート初期化 */
-  cart = [];
-  saveCart();
-  renderCart();
-  updateCartUI();
-  checkCartEmpty();
+    /* カート初期化 */
+    cart = [];
+    saveCart();
+    renderCart();
+    updateCartUI();
+    checkCartEmpty();
+  });
 });

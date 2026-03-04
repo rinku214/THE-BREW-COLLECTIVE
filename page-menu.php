@@ -49,17 +49,11 @@
                     $categories = get_the_category();
                     ?>
 
-                    <div class="p-recommendation__card js-add-cart js-card js-fade-up"
+                    <div class="p-recommendation__card js-card js-fade-up"
                         data-type="<?php echo esc_attr($current_kind_value); ?>"
                         data-id="<?php the_ID(); ?>"
                         data-name="<?php the_title(); ?>"
                         data-price="<?php echo esc_attr($money); ?>"
-                        data-category="
-                        <?php $kind = get_field_object('product_type');
-                        if ($kind && $kind['value']): echo esc_html($kind['choices'][$kind['value']]);
-                        endif;
-                        ?>"
-
                         data-category="<?php echo esc_attr(get_field('product_type')); ?>">
 
                         <div class="p-recommendation__card-image">
@@ -89,7 +83,7 @@
                                         <span>¥</span><?php echo esc_html($money); ?>
                                     <?php endif; ?>
                                 </div>
-                                <button class="p-recommendation__card-cart-button">
+                                <button class="p-recommendation__card-cart-button js-add-cart">
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M3.33203 7.99695H12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
                                         <path d="M7.99707 3.33203V12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
@@ -195,7 +189,7 @@
                     ?>
 
                     <div
-                        class="p-menu-all-menus__card js-add-cart js-card js-fade-up"
+                        class="p-menu-all-menus__card js-card js-fade-up"
                         data-type="<?php echo esc_attr($current_kind_value); ?>"
                         data-id="<?php the_ID(); ?>"
                         data-name="<?php the_title(); ?>"
@@ -234,7 +228,7 @@
                                         <span>¥</span><?php echo esc_html($money); ?>
                                     <?php endif; ?>
                                 </div>
-                                <button class="p-menu-all-menus__card-cart-button">
+                                <button class="p-menu-all-menus__card-cart-button js-add-cart">
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M3.33203 7.99695H12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
                                         <path d="M7.99707 3.33203V12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />

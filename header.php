@@ -37,7 +37,7 @@
                     </li>
                 </ul>
 
-                <a href="<?php echo home_url('order'); ?>" class="l-header__cart">
+                <button class="l-header__cart js-cart-order-button">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_1_232)">
                             <path d="M5.33121 14.661C5.69925 14.661 5.99762 14.3627 5.99762 13.9946C5.99762 13.6266 5.69925 13.3282 5.33121 13.3282C4.96316 13.3282 4.66479 13.6266 4.66479 13.9946C4.66479 14.3627 4.96316 14.661 5.33121 14.661Z" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
@@ -51,7 +51,7 @@
                         </defs>
                     </svg>今すぐ注文
                     <span class="l-header__cart-number js-cart-badge">0</span>
-                </a>
+                </button>
 
             </nav>
 
@@ -92,7 +92,7 @@
                 <a class="l-header__nav-item l-header__nav-item--cta <?php if (is_page('order')) echo 'is-active'; ?>" href="<?php echo home_url('order'); ?>">オンライン注文</a>
             </li>
 
-            <a href="<?php echo home_url('order'); ?>" class="l-header__cart--sp">
+            <button class="l-header__cart--sp js-cart-order-button">
                 <div class="l-header__cart--sp-div">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_1_232)">
@@ -107,7 +107,7 @@
                         </defs>
                     </svg>今すぐ注文
                 </div>
-            </a>
+            </button>
 
         </ul>
     </nav>
@@ -215,7 +215,7 @@
 
                     <div class="p-order-modal__content-buttons">
 
-                        <button class="p-order-modal__content-button p-order-modal__content-button--confirmed">
+                        <button class="p-order-modal__content-button p-order-modal__content-button--confirmed js-cart-order-button">
                             注文を確定する
                         </button>
 

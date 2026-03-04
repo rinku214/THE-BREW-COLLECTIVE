@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <div class="p-order-fv__text p-page-fv-dark__text js-fade-up">お好きな商品を選んでカートに追加してください。セット注文で15%OFF！</div>
+        <div class="p-order-fv__text p-page-fv-dark__text js-fade-up">お好きな商品を選んでカートに追加してください。セット注文で10%OFF！</div>
 
     </div>
 
@@ -183,7 +183,7 @@
                         ?>
 
                         <div
-                            class="p-order-contents__content-card js-card js-add-cart js-fade-up"
+                            class="p-order-contents__content-card js-card js-fade-up"
                             data-type="<?php echo esc_attr(get_field('product_type')); ?>"
                             data-genre="<?php echo esc_attr(get_field('product_genre')); ?>"
                             data-id="<?php the_ID(); ?>"
@@ -227,7 +227,7 @@
                                             <span>¥</span><?php echo esc_html($money); ?>
                                         <?php endif; ?>
                                     </div>
-                                    <button class="p-order-contents__content-card-cart-button">
+                                    <button class="p-order-contents__content-card-cart-button js-add-cart">
                                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M3.33203 7.99695H12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
                                             <path d="M7.99707 3.33203V12.6618" stroke="#currentColor" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
