@@ -9,7 +9,7 @@
                 </div>
 
                 <div class="footer__site-content-text">
-                    時が紡ぐ至高の一杯。2018年の創業以来、昼夜を問わず最高のコーヒー体験をお届けしています。
+                    時が紡ぐ至高の一杯。20XX年の創業以来、昼夜を問わず最高のコーヒー体験をお届けしています。
                 </div>
 
                 <div class="footer__site-content-SNSs">

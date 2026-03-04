@@ -45,7 +45,7 @@
                     <ul class="p-store-information__address-list">
                         <li class="p-store-information__address-item">〒150-0001</li>
                         <li class="p-store-information__address-item">東京都渋谷区神宮前6-12-20</li>
-                        <li class="p-store-information__address-item">J-CUBE 1F</li>
+                        <li class="p-store-information__address-item">カフェ THE BREW COLLECTIVE</li>
                     </ul>
                 </div>
             </div>
@@ -168,7 +168,7 @@
         <div class="p-store-information-map__title js-fade-up">アクセスマップ</div>
 
         <div class="p-store-information-map__googleMap">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.8254544793112!2d139.76255968885494!3d35.6812996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bfbd89f700b%3A0x277c49ba34ed38!2z5p2x5Lqs6aeF!5e0!3m2!1sja!2sjp!4v1772195678342!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.1990851449655!2d139.70212264156243!3d35.67209963058733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188cbb122f89f3%3A0x7538e49ecf959e37!2z44CSMTUwLTAwMDEg5p2x5Lqs6YO95riL6LC35Yy656We5a6u5YmN77yR5LiB55uu77yS77yTIOODluODquOCueODmeODvOOCuOODpeelnuWuruWJjQ!5e0!3m2!1sja!2sjp!4v1772639796983!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
     </div>
 </div>
