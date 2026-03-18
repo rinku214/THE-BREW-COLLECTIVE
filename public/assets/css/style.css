@@ -687,7 +687,7 @@ body.is-loaded .p-fv__title--sub::before {
 }
 
 .p-fv {
-	background-image: url("../../../img/coffee-beans.png");
+	background-image: url("../../../img/coffee-beans.webp");
 	background-position: center center;
 	background-repeat: no-repeat;
 	background-size: cover;
@@ -3336,7 +3336,7 @@ body {
 }
 
 .p-fv {
-	background-image: url("../../../img/coffee-beans-sp.png");
+	background-image: url("../../../img/coffee-beans-sp.webp");
 }
 
 .p-fv__inner {

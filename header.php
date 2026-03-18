@@ -37,7 +37,7 @@
                     </li>
                 </ul>
 
-                <button class="l-header__cart js-cart-order-button">
+                <button class="l-header__cart js-cart-order-button" aria-label="今すぐ注文する">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_1_232)">
                             <path d="M5.33121 14.661C5.69925 14.661 5.99762 14.3627 5.99762 13.9946C5.99762 13.6266 5.69925 13.3282 5.33121 13.3282C4.96316 13.3282 4.66479 13.6266 4.66479 13.9946C4.66479 14.3627 4.96316 14.661 5.33121 14.661Z" stroke="#1A0F0A" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
@@ -55,7 +55,7 @@
 
             </nav>
 
-            <button class="l-header__lines" id="js-l-header__lines">
+            <button class="l-header__lines" id="js-l-header__lines" aria-label="ドロワーを開く">
                 <span class="l-header__line"></span>
                 <span class="l-header__line"></span>
                 <span class="l-header__line"></span>
@@ -69,7 +69,7 @@
         <div class="l-header__nav-drawer--head">
             <div class="l-header__nav-drawer--title">Menu</div>
 
-            <button class="l-header__close-btn" id="js-l-header__close">
+            <button class="l-header__close-btn" id="js-l-header__close" aria-label="ドロワーを閉じる">
                 <span></span>
                 <span></span>
             </button>
@@ -92,7 +92,7 @@
                 <a class="l-header__nav-item l-header__nav-item--cta <?php if (is_page('order')) echo 'is-active'; ?>" href="<?php echo home_url('order'); ?>">オンライン注文</a>
             </li>
 
-            <button class="l-header__cart--sp js-cart-order-button">
+            <button class="l-header__cart--sp js-cart-order-button" aria-label="今すぐ注文する">
                 <div class="l-header__cart--sp-div">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_1_232)">
@@ -102,7 +102,7 @@
                         </g>
                         <defs>
                             <clipPath id="clip0_1_232">
-                                <rect width="15.9939" height="15.9939" fill="white" />
+                                <rect width="15.9939" height="16" fill="white" />
                             </clipPath>
                         </defs>
                     </svg>今すぐ注文
@@ -114,7 +114,7 @@
 
     <!-- 購入アイコン -->
     <div class="c-floating-cart js-cart-floating">
-        <button class="c-floating-cart__btn">
+        <button class="c-floating-cart__btn" aria-label="カートの中身を見る">
             <svg width="28" height="28" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clip-path="url(#clip0_1_232)">
                     <path d="M5.33121 14.661C5.69925 14.661 5.99762 14.3627 5.99762 13.9946C5.99762 13.6266 5.69925 13.3282 5.33121 13.3282C4.96316 13.3282 4.66479 13.6266 4.66479 13.9946C4.66479 14.3627 4.96316 14.661 5.33121 14.661Z" stroke="#F5F5DC" stroke-width="1.33282" stroke-linecap="round" stroke-linejoin="round" />
@@ -166,7 +166,7 @@
                 </div>
 
                 <!-- 閉じる -->
-                <button class="p-order-modal__x js-close-cart">
+                <button class="p-order-modal__x js-close-cart" aria-label="カートを閉じる">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 12 12" fill="none">
                         <path d="M2.5 5.99976H9.49972" stroke="#F5F5DC" stroke-width="0.99996" stroke-linecap="round" stroke-linejoin="round" />
                         <path d="M6 2.49988V9.4996" stroke="#F5F5DC" stroke-width="0.99996" stroke-linecap="round" stroke-linejoin="round" />
@@ -215,12 +215,12 @@
 
                     <div class="p-order-modal__content-buttons">
 
-                        <button class="p-order-modal__content-button p-order-modal__content-button--confirmed js-cart-order-button">
+                        <button class="p-order-modal__content-button p-order-modal__content-button--confirmed js-cart-order-button" aria-label="注文をする">
                             注文を確定する
                         </button>
 
                         <!-- 全削除 -->
-                        <button class="p-order-modal__content-button p-order-modal__content-button--cancel js-cart-clear">
+                        <button class="p-order-modal__content-button p-order-modal__content-button--cancel js-cart-clear" aria-label="全て取り消す">
                             すべて取り消す
                         </button>
 
@@ -267,8 +267,8 @@
             </div>
 
             <div class="p-gift-modal__js-buttons">
-                <button class="js-gift-cancel">キャンセル</button>
-                <button class="js-gift-add">カートに追加</button>
+                <button class="js-gift-cancel" aria-label="キャンセルする">キャンセル</button>
+                <button class="js-gift-add" aria-label="カートに入れる">カートに追加</button>
             </div>
 
         </div>

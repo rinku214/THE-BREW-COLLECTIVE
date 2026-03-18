@@ -28,7 +28,7 @@ body.is-loaded .p-fv__title--sub::before {
 }
 
 .p-fv {
-  background-image: url("#{$img-path}/coffee-beans.png");
+  background-image: url("#{$img-path}/coffee-beans.webp");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -36,7 +36,7 @@ body.is-loaded .p-fv__title--sub::before {
   position: relative;
 
   @include mq("sp") {
-    background-image: url("#{$img-path}/coffee-beans-sp.png");
+    background-image: url("#{$img-path}/coffee-beans-sp.webp");
   }
 
   &__mask {
