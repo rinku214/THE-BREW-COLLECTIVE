@@ -35,10 +35,6 @@ body.is-loaded .p-fv__title--sub::before {
 
   position: relative;
 
-  @include mq("sp") {
-    background-image: url("#{$img-path}/coffee-beans-sp.webp");
-  }
-
   &__mask {
     position: absolute;
     top: 0;
