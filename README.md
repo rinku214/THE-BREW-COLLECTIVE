@@ -121,3 +121,7 @@ npx gulp
 - `functions.php` の `wp_enqueue_style()` は `public/assets/css/style.css` を読み込みます。
 - カート内容はブラウザのローカルストレージに保存されます。
 - 商品データの表示には WordPress 投稿、カテゴリー、ACF フィールドが必要です。
+
+## ライセンス
+
+このリポジトリにはライセンス情報が明示されていません。公開・再配布する場合は、プロジェクトオーナー([rinku214](https://github.com/rinku214))へライセンスを確認してください。
