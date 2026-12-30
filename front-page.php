@@ -28,6 +28,66 @@
 
     </div>
 
+    <div class="c-demo__banner">
+        <div class="c-demo__banner--check">×</div>
+        <div class="c-demo__banner--text">このサイトは実在しないサイトです<br>実際に注文などは行えません</div>
+    </div>
+    <style>
+        main {
+            position: relative;
+        }
+
+        .c-demo__banner {
+            position: fixed;
+            bottom: 3%;
+            right: 0%;
+            z-index: 9999;
+            display: block;
+            background: #3d2817;
+            border: 1px solid #C8A882;
+            color: #e8d5c4;
+            font-size: 14px;
+            text-align: center;
+            padding: 5px 10px;
+            max-width: 100%;
+            width: fit-content;
+            border-radius: 5px 0px 5px 5px;
+        }
+
+        .c-demo__banner--check {
+            position: absolute;
+            top: -20px;
+            right: -1px;
+            background: #3d2817;
+            border: 1px solid #C8A882;
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .c-demo__banner--text {
+            -webkit-user-select: none;
+            user-select: none;
+
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const banner = document.querySelector('.c-demo__banner');
+            const closeButton = document.querySelector('.c-demo__banner--check');
+
+            closeButton.addEventListener('click', function() {
+                banner.style.display = 'none';
+            });
+        });
+    </script>
+
     <section class="p-be-particular-about">
         <div class="p-be-particular-about__inner inner">
             <h2 class="p-be-particular-about__title main-title js-fade-up">私たちのこだわり</h2>
